@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Card, Heading, Icon, Text } from "@/components/astryx";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
+import { CurvedScrollReveal } from "./CurvedScrollReveal";
 
 const WHY_ICONS = ["check", "success", "info", "clock"] as const;
 
@@ -10,7 +11,7 @@ export async function WhyChooseUs() {
   const items = t.raw("items") as Array<{ title: string; description: string }>;
 
   return (
-    <section className="bg-slate-900 py-14 text-white md:py-20">
+    <CurvedScrollReveal bgColor="#1f2924">
       <Container>
         <div className="flex flex-col gap-10">
           <div className="flex flex-col items-center gap-3 text-center">
@@ -20,7 +21,7 @@ export async function WhyChooseUs() {
               title={t("title")}
               subtitle={t("subtitle")}
               align="center"
-              className="[&_h2]:!text-white [&_p]:!text-slate-300"
+              className="[&_h2]:!text-white [&_p]:!text-stone-300"
             />
           </div>
 
@@ -33,7 +34,7 @@ export async function WhyChooseUs() {
                 elevation="none"
               >
                 <div className="flex h-full flex-col gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
                     <Icon
                       icon={WHY_ICONS[idx % WHY_ICONS.length]}
                       size="md"
@@ -52,6 +53,6 @@ export async function WhyChooseUs() {
           </div>
         </div>
       </Container>
-    </section>
+    </CurvedScrollReveal>
   );
 }
