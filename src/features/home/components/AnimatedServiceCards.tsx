@@ -61,16 +61,16 @@ export function AnimatedServiceCards({ items }: AnimatedServiceCardsProps) {
           style={{
             transitionDelay: isVisible ? `${index * 95}ms` : "0ms",
           }}
-          className={`group flex h-full flex-col transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform hover:-translate-y-2 ${
+          className={`group flex h-full flex-col transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
             isVisible
               ? "translate-y-0 scale-100 opacity-100"
               : "translate-y-10 scale-[0.96] opacity-0"
           }`}
         >
-          {/* Top Scalloped Arch Image Frame */}
-          <div className="relative mx-auto -mb-10 aspect-[5/4] w-[88%] overflow-hidden">
+          {/* Top Scalloped Arch Image Frame: pulls smoothly out of the envelope on hover */}
+          <div className="relative z-0 mx-auto -mb-10 aspect-[5/4] w-[88%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:-translate-y-5">
             <div
-              className="relative h-full w-full overflow-hidden shadow-md transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+              className="relative h-full w-full overflow-hidden shadow-md transition-shadow duration-500 group-hover:shadow-xl"
               style={{
                 clipPath: "url(#bkk-scalloped-arch)",
                 backgroundColor: item.color,
@@ -82,14 +82,14 @@ export function AnimatedServiceCards({ items }: AnimatedServiceCardsProps) {
                 fill
                 unoptimized
                 quality={95}
-                className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
+                className="object-cover"
                 sizes="(max-width: 768px) 80vw, 22vw"
               />
             </div>
           </div>
 
-          {/* V-Cut Envelope Pocket Card with Stamp Border */}
-          <div className="relative flex flex-1 flex-col">
+          {/* V-Cut Envelope Pocket Card stays anchored in front (z-10) */}
+          <div className="relative z-10 flex flex-1 flex-col">
             <div
               style={{
                 backgroundColor: item.color,
