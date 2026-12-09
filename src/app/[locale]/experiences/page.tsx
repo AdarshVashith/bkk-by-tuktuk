@@ -42,7 +42,7 @@ export default async function ExperiencesPage({
   const t = await getTranslations("catalogue");
 
   return (
-    <section className="py-12 md:py-16">
+    <section className="pb-12 pt-24 md:pb-16 md:pt-28">
       <Container>
         <div className="flex flex-col gap-10">
           <SectionHeading
