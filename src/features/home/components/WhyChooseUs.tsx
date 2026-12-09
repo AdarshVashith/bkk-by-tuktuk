@@ -11,17 +11,17 @@ export async function WhyChooseUs() {
   const items = t.raw("items") as Array<{ title: string; description: string }>;
 
   return (
-    <CurvedScrollReveal bgColor="#1f2924">
+    <CurvedScrollReveal bgColor="#b9ddf2">
       <Container>
         <div className="flex flex-col gap-10">
           <div className="flex flex-col items-center gap-3 text-center">
             <SectionHeading
               eyebrow={t("eyebrow")}
-              eyebrowVariant="yellow"
+              eyebrowVariant="orange"
               title={t("title")}
               subtitle={t("subtitle")}
               align="center"
-              className="[&_h2]:!text-white [&_p]:!text-stone-300"
+              className="[&_h2]:!text-slate-900 [&_p]:!text-slate-700"
             />
           </div>
 
@@ -30,21 +30,21 @@ export async function WhyChooseUs() {
               <Card
                 key={item.title}
                 padding={5}
-                variant="muted"
-                elevation="none"
+                variant="default"
+                elevation="low"
               >
                 <div className="flex h-full flex-col gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-sky-700">
                     <Icon
                       icon={WHY_ICONS[idx % WHY_ICONS.length]}
                       size="md"
                       color="accent"
                     />
                   </div>
-                  <Heading level={3} weight="semibold">
+                  <Heading level={3} weight="semibold" className="!text-slate-900">
                     {item.title}
                   </Heading>
-                  <Text as="p" size="sm" color="secondary">
+                  <Text as="p" size="sm" color="secondary" className="!text-slate-600">
                     {item.description}
                   </Text>
                 </div>

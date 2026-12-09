@@ -10,7 +10,7 @@ interface CurvedScrollRevealProps {
 
 export function CurvedScrollReveal({
   children,
-  bgColor = "#1f2924",
+  bgColor = "#b9ddf2",
 }: CurvedScrollRevealProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -78,7 +78,7 @@ export function CurvedScrollReveal({
           backgroundColor: bgColor,
         } as React.CSSProperties
       }
-      className="relative z-40 -mt-10 pb-16 pt-12 text-white md:-mt-16 md:pb-24 md:pt-16"
+      className="relative z-40 -mt-10 pb-16 pt-12 text-slate-900 md:-mt-16 md:pb-24 md:pt-16"
     >
       {/* Curved Top Arch: blooms & rises smoothly only as the user scrolls */}
       <div
