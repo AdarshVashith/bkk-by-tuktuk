@@ -101,12 +101,12 @@ export async function Footer() {
             <p className="text-sm font-normal text-stone-400">
               {tFooter("exploreTitle")}
             </p>
-            <ul className="flex flex-col gap-2">
+            <ul className="flex flex-col gap-1">
               {primaryNavItems.map((item) => (
                 <li key={item.key}>
                   <Link
                     href={item.href}
-                    className="text-sm font-normal text-stone-700 transition-colors hover:text-[#9a3412]"
+                    className="-ms-3 inline-block rounded-full px-3 py-1 text-sm font-normal text-stone-700 transition-colors hover:bg-[#fdecd7] hover:text-[#9a3412]"
                   >
                     {tNav(item.key)}
                   </Link>
@@ -120,12 +120,12 @@ export async function Footer() {
             <p className="text-sm font-normal text-stone-400">
               {tFooter("contactTitle")}
             </p>
-            <div className="flex flex-col gap-2 text-sm font-normal text-stone-700">
+            <div className="flex flex-col gap-1.5 text-sm font-normal text-stone-700">
               <p>{siteConfig.location}</p>
               <p>{siteConfig.operatingHours}</p>
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="w-fit transition-colors hover:text-[#9a3412]"
+                className="-ms-3 w-fit rounded-full px-3 py-1 transition-colors hover:bg-[#fdecd7] hover:text-[#9a3412]"
               >
                 {siteConfig.email}
               </a>
@@ -133,7 +133,7 @@ export async function Footer() {
                 href={siteConfig.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-fit transition-colors hover:text-[#9a3412]"
+                className="-ms-3 w-fit rounded-full px-3 py-1 transition-colors hover:bg-[#fdecd7] hover:text-[#9a3412]"
               >
                 WhatsApp: {siteConfig.phone}
               </a>
