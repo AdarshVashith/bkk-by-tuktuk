@@ -4,8 +4,8 @@ import { Icon } from "@/components/astryx";
 import { CTAButton } from "@/components/shared/CTAButton";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { ExperienceCard } from "@/features/experiences/components/ExperienceCard";
 import { EXPERIENCES } from "@/features/experiences/data/experiences";
+import { AnimatedExperienceGrid } from "./AnimatedExperienceGrid";
 
 export async function FeaturedExperiences() {
   const t = await getTranslations("featured");
@@ -60,11 +60,7 @@ export async function FeaturedExperiences() {
             }
           />
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {featuredList.map((experience) => (
-              <ExperienceCard key={experience.id} experience={experience} />
-            ))}
-          </div>
+          <AnimatedExperienceGrid experiences={featuredList} />
         </div>
       </Container>
     </section>
