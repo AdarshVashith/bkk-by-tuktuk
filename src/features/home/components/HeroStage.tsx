@@ -56,31 +56,31 @@ export function HeroStage({ title, subtitle, primaryCta }: HeroStageProps) {
     <section
       ref={stageRef}
       style={{ "--hero-progress": 0 } as React.CSSProperties}
-      className="relative h-[135svh] bg-[#fbf8f1]"
+      className="relative h-[135svh] bg-stone-950"
     >
       {/* Sticky 100svh viewport frame for 120fps GPU-composited scrubbing */}
-      <div className="sticky top-0 flex h-[100svh] flex-col justify-end overflow-hidden bg-[#fbf8f1]">
-        {/* Full-width edge-to-edge editorial illustration with subtle GPU parallax */}
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-end overflow-hidden bg-stone-950">
+        {/* Full-width photorealistic Bangkok golden-hour banner */}
         <div
           className="pointer-events-none absolute inset-0 will-change-transform"
           style={{
             transform:
-              "translate3d(0, calc(var(--hero-progress) * -14px), 0) scale(calc(1 + var(--hero-progress) * 0.03))",
+              "translate3d(0, calc(var(--hero-progress) * -10px), 0)",
           }}
         >
           <Image
             src="/images/hero/bangkok-banner.jpg"
-            alt="Bangkok Old Town, Wat Arun, and TukTuk full-width editorial illustration"
+            alt="Real Bangkok golden hour along the Chao Phraya River with Wat Arun and a classic TukTuk"
             fill
             priority
             unoptimized
             quality={100}
             sizes="100vw"
-            className="object-cover object-top md:object-center"
+            className="object-cover object-center"
           />
-          {/* Bottom cream wash fades in as user scrolls */}
+          {/* Cinematic dark scrim fades in smoothly as user scrolls so white text stays crisp */}
           <div
-            className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-[#fbf8f1] via-[#fbf8f1]/90 to-transparent will-change-[opacity]"
+            className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-stone-950/90 via-stone-950/55 to-transparent will-change-[opacity]"
             style={{ opacity: "var(--hero-progress)" }}
           />
         </div>
@@ -90,7 +90,7 @@ export function HeroStage({ title, subtitle, primaryCta }: HeroStageProps) {
           className="pointer-events-none absolute inset-x-0 bottom-6 z-20 flex justify-center will-change-[opacity]"
           style={{ opacity: "max(0, calc(1 - var(--hero-progress) * 5))" }}
         >
-          <div className="flex items-center gap-1.5 rounded-full bg-[#fbf8f1]/90 px-3.5 py-1.5 text-xs font-medium tracking-wide text-stone-700 shadow-sm backdrop-blur-sm">
+          <div className="flex items-center gap-1.5 rounded-full border border-white/25 bg-stone-950/65 px-4 py-1.5 text-xs font-medium tracking-wide text-white shadow-md backdrop-blur-md">
             <span>Scroll</span>
             <Icon icon="chevronDown" size="xsm" />
           </div>
@@ -111,7 +111,7 @@ export function HeroStage({ title, subtitle, primaryCta }: HeroStageProps) {
               type="display-1"
               justify="center"
               textWrap="balance"
-              className="!text-[#9a3412] tracking-tight"
+              className="!text-amber-200 drop-shadow-sm tracking-tight"
             >
               {title}
             </Heading>
@@ -121,7 +121,7 @@ export function HeroStage({ title, subtitle, primaryCta }: HeroStageProps) {
               type="large"
               justify="center"
               textWrap="pretty"
-              className="max-w-2xl !text-stone-700"
+              className="max-w-2xl !text-stone-100 drop-shadow-sm"
             >
               {subtitle}
             </Text>
