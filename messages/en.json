@@ -38,19 +38,19 @@
     "items": {
       "day-tour": {
         "name": "Day Tours",
-        "tagline": "Temples, canals & Old Town heritage before the afternoon heat."
+        "tagline": "See Bangkok come alive by day. Discover iconic sights, hidden corners and local neighbourhoods as the city unfolds around you."
       },
       "night-tour": {
         "name": "Night Tours",
-        "tagline": "Illuminated stupas, flower markets & Yaowarat neon after dark."
+        "tagline": "Experience Bangkok after dark. Ride through the city's illuminated streets, lively neighbourhoods and vibrant night-time culture."
       },
       "shell-shuan-shim": {
         "name": "Shell Shuan Shim",
-        "tagline": "Thailand's original heritage culinary seal — 60+ years of local legends."
+        "tagline": "Follow Bangkok's flavours, one stop at a time. Discover local favourites and celebrated Thai dishes through Shell Shuan Shim-recognised food experiences."
       },
       "michelin-food": {
-        "name": "Michelin Food",
-        "tagline": "Bib Gourmand & Michelin-listed street kitchens without the 2-hour queue."
+        "name": "Michelin Food Tours",
+        "tagline": "Taste Bangkok's Michelin-worthy side. Hop from one remarkable food stop to another and discover the flavours that have earned Bangkok its Michelin recognition."
       }
     }
   },
