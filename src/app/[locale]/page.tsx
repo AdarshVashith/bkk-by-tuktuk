@@ -4,7 +4,6 @@ import { FAQSection } from "@/features/home/components/FAQSection";
 import { FeaturedExperiences } from "@/features/home/components/FeaturedExperiences";
 import { HeroSection } from "@/features/home/components/HeroSection";
 import { Testimonials } from "@/features/home/components/Testimonials";
-import { TourSpotlights } from "@/features/home/components/TourSpotlights";
 import { WhyChooseUs } from "@/features/home/components/WhyChooseUs";
 
 interface HomePageProps {
@@ -20,7 +19,6 @@ export default async function HomePage({ params }: HomePageProps) {
       <HeroSection />
       <CategorySection />
       <FeaturedExperiences />
-      <TourSpotlights />
       <WhyChooseUs />
       <Testimonials />
       <FAQSection />
