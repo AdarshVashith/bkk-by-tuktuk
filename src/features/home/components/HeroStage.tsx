@@ -69,7 +69,7 @@ export function HeroStage({ title, subtitle, primaryCta }: HeroStageProps) {
           }}
         >
           <Image
-            src="/images/hero/bangkok-banner.jpg"
+            src="/images/hero/bangkok-poster-banner.jpg"
             alt="BANGKOK — Wat Phra Kaew Yaksha guardian, Grand Palace roof, and TukTuk"
             fill
             priority
