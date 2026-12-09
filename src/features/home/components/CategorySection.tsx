@@ -83,8 +83,8 @@ export async function CategorySection() {
           {/* Staggered Animated 4K HD Service Cards */}
           <AnimatedServiceCards items={serviceItems} />
 
-          {/* Open Editorial Bangkok Map (Left) + Story Copy (Right) — No Box */}
-          <div className="grid items-center gap-8 pt-4 lg:grid-cols-12 lg:gap-12">
+          {/* Open Editorial Full-Bangkok Map (Left) + Story Copy (Right) with generous spacing */}
+          <div className="mt-12 grid items-center gap-10 pt-10 md:mt-20 md:pt-14 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
               <BangkokRouteMapSvg />
             </div>
