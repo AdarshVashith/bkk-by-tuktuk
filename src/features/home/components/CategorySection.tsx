@@ -31,6 +31,15 @@ export async function CategorySection() {
         </svg>
       </div>
 
+      {/* Shared SVG Scalloped Arch ClipPath (normalized 0..1 coordinates) */}
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <defs>
+          <clipPath id="bkk-scalloped-arch" clipPathUnits="objectBoundingBox">
+            <path d="M0.5,0.02 C0.55,0.08 0.62,0.11 0.67,0.10 C0.70,0.17 0.77,0.22 0.83,0.22 C0.84,0.30 0.89,0.36 0.94,0.39 C0.92,0.47 0.94,0.55 0.98,0.61 L0.98,1 L0.02,1 L0.02,0.61 C0.06,0.55 0.08,0.47 0.06,0.39 C0.11,0.36 0.16,0.30 0.17,0.22 C0.23,0.22 0.30,0.17 0.33,0.10 C0.38,0.11 0.45,0.08 0.5,0.02 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+
       <Container>
         <div className="flex flex-col gap-12 pt-4">
           {/* Editorial Heading + Tilted Stamp Badge */}
@@ -59,60 +68,77 @@ export async function CategorySection() {
             </Text>
           </div>
 
-          {/* 4 Scalloped Arch Service Cards in BKK Brand Colors */}
-          <div className="grid gap-8 pt-6 sm:grid-cols-2 lg:grid-cols-4">
+          {/* 4 Scalloped-Arch Envelope Stamp Service Cards */}
+          <div className="grid gap-8 pt-2 sm:grid-cols-2 lg:grid-cols-4">
             {experienceCategories.map((category) => {
               const cardBg = SERVICE_CARD_COLORS[category.id] ?? "#9a3412";
               return (
                 <Link
                   key={category.id}
                   href={`/experiences?category=${category.id}`}
-                  className="group block h-full pt-8"
+                  className="group flex h-full flex-col transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5"
                 >
-                  <div
-                    style={{ backgroundColor: cardBg }}
-                    className="relative flex h-full flex-col items-center rounded-b-2xl rounded-t-xl px-5 pb-7 pt-20 text-center text-white shadow-md transition-transform duration-300 group-hover:-translate-y-1.5"
-                  >
-                    {/* Ornate Scalloped Crest & Circular Medallion */}
+                  {/* Top Scalloped Arch Image Frame */}
+                  <div className="relative mx-auto -mb-10 aspect-[5/4] w-[88%] overflow-hidden">
                     <div
-                      style={{ backgroundColor: cardBg }}
-                      className="absolute -top-10 flex h-24 w-32 items-center justify-center rounded-t-full shadow-sm"
+                      className="relative h-full w-full overflow-hidden shadow-md"
+                      style={{
+                        clipPath: "url(#bkk-scalloped-arch)",
+                        backgroundColor: cardBg,
+                      }}
                     >
-                      <div className="relative h-20 w-20 overflow-hidden rounded-full border-4 border-[#f9ebd2] bg-white shadow-inner">
-                        <Image
-                          src={category.image}
-                          alt={t(`items.${category.id}.name`)}
-                          fill
-                          className="object-cover transition-transform duration-300 group-hover:scale-110"
-                          sizes="96px"
-                        />
-                      </div>
+                      <Image
+                        src={category.image}
+                        alt={t(`items.${category.id}.name`)}
+                        fill
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        sizes="(max-width: 768px) 80vw, 22vw"
+                      />
                     </div>
+                  </div>
 
-                    <div className="flex flex-1 flex-col justify-between gap-4">
-                      <div className="flex flex-col gap-2">
-                        <Heading
-                          level={3}
-                          weight="bold"
-                          justify="center"
-                          className="!text-lg !text-white"
-                        >
-                          {t(`items.${category.id}.name`)}
-                        </Heading>
-                        <Text
-                          as="p"
-                          size="sm"
-                          justify="center"
-                          className="!text-white/90 leading-relaxed"
-                        >
-                          {t(`items.${category.id}.tagline`)}
-                        </Text>
+                  {/* V-Cut Envelope Pocket Card with Stamp Border */}
+                  <div className="relative flex flex-1 flex-col">
+                    {/* V-Notch Envelope Lip */}
+                    <div
+                      style={{
+                        backgroundColor: cardBg,
+                        clipPath:
+                          "polygon(0 0, 50% 42px, 100% 0, 100% 100%, 0 100%)",
+                      }}
+                      className="relative flex flex-1 flex-col justify-between overflow-hidden rounded-b-xl border-x-2 border-b-2 border-dashed border-[#f9ebd2]/65 px-5 pb-6 pt-14 text-center text-white shadow-lg"
+                    >
+                      {/* Subtle Mandala Seal Watermark behind Title */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none mx-auto -mt-4 mb-2 h-16 w-16 rounded-full border-2 border-dashed border-white/15 bg-white/5"
+                      />
+
+                      <div className="-mt-12 flex flex-1 flex-col justify-between gap-4">
+                        <div className="flex flex-col gap-2">
+                          <Heading
+                            level={3}
+                            weight="bold"
+                            justify="center"
+                            className="!text-lg !text-white"
+                          >
+                            {t(`items.${category.id}.name`)}
+                          </Heading>
+                          <Text
+                            as="p"
+                            size="sm"
+                            justify="center"
+                            className="!text-white/90 leading-relaxed"
+                          >
+                            {t(`items.${category.id}.tagline`)}
+                          </Text>
+                        </div>
+
+                        <span className="inline-flex items-center justify-center gap-1 pt-2 text-xs font-semibold uppercase tracking-wider text-amber-200 underline decoration-amber-200/60 underline-offset-4 transition-colors group-hover:text-white">
+                          {t("exploreLink")}
+                          <Icon icon="chevronRight" size="xsm" />
+                        </span>
                       </div>
-
-                      <span className="inline-flex items-center justify-center gap-1 pt-2 text-xs font-semibold uppercase tracking-wider text-amber-200 transition-colors group-hover:text-white">
-                        {t("exploreLink")}
-                        <Icon icon="chevronRight" size="xsm" />
-                      </span>
                     </div>
                   </div>
                 </Link>
