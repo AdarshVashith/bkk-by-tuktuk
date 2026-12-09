@@ -12,7 +12,7 @@ export function FAQSection() {
   return (
     <section
       id="faq"
-      className="scroll-mt-24 bg-gradient-to-t from-[#edd9b4] via-[#f9ebd2]/60 to-[#fbf8f1] py-14 md:py-20"
+      className="scroll-mt-24 bg-gradient-to-t from-[#edd9b4] via-[#f9ebd2]/60 to-[#fbf8f1] pb-24 pt-14 md:pb-32 md:pt-20"
     >
       <Container size="narrow">
         <div className="flex flex-col gap-10">
