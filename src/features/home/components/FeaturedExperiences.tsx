@@ -32,23 +32,23 @@ export async function FeaturedExperiences() {
       <Container>
         <div className="flex flex-col gap-10">
           <SectionHeading
-            eyebrow={t("eyebrow")}
-            eyebrowVariant="orange"
+            align="center"
             title={t("title")}
             subtitle={t("subtitle")}
             className="[&_h2]:!text-white [&_p]:!text-stone-200"
-            action={
-              <CTAButton
-                label={t("viewAll")}
-                href="/experiences"
-                variant="secondary"
-                size="md"
-                endContent={<Icon icon="chevronRight" size="sm" />}
-              />
-            }
           />
 
           <AnimatedExperienceGrid experiences={featuredList} />
+
+          <div className="flex justify-center pt-2">
+            <CTAButton
+              label={t("viewAll")}
+              href="/experiences"
+              variant="secondary"
+              size="md"
+              endContent={<Icon icon="chevronRight" size="sm" />}
+            />
+          </div>
         </div>
       </Container>
     </TornPaperReveal>
