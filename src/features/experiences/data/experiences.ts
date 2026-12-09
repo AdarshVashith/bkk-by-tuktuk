@@ -22,7 +22,7 @@ export const EXPERIENCES: Experience[] = [
     featured: true,
     rating: 4.9,
     reviewCount: 142,
-    image: "/images/experiences/day-tour.svg",
+    image: "/images/experiences/day-tour.jpg",
   },
   {
     id: "exp-thonburi-canals-temples",
@@ -45,7 +45,7 @@ export const EXPERIENCES: Experience[] = [
     featured: false,
     rating: 4.8,
     reviewCount: 89,
-    image: "/images/experiences/day-tour.svg",
+    image: "/images/experiences/day-tour.jpg",
   },
   {
     id: "exp-yaowarat-neon-flower-market",
@@ -68,7 +68,7 @@ export const EXPERIENCES: Experience[] = [
     featured: true,
     rating: 5.0,
     reviewCount: 218,
-    image: "/images/experiences/night-tour.svg",
+    image: "/images/experiences/night-tour.jpg",
   },
   {
     id: "exp-illuminated-stupas-skyline",
@@ -91,7 +91,7 @@ export const EXPERIENCES: Experience[] = [
     featured: false,
     rating: 4.9,
     reviewCount: 74,
-    image: "/images/experiences/night-tour.svg",
+    image: "/images/experiences/night-tour.jpg",
   },
   {
     id: "exp-shell-shuan-shim-legends",
@@ -114,7 +114,7 @@ export const EXPERIENCES: Experience[] = [
     featured: true,
     rating: 4.9,
     reviewCount: 164,
-    image: "/images/food/shell-shuan-shim.svg",
+    image: "/images/food/shell-shuan-shim.jpg",
   },
   {
     id: "exp-shell-shuan-shim-banglamphu",
@@ -137,7 +137,7 @@ export const EXPERIENCES: Experience[] = [
     featured: false,
     rating: 4.8,
     reviewCount: 61,
-    image: "/images/food/shell-shuan-shim.svg",
+    image: "/images/food/shell-shuan-shim.jpg",
   },
   {
     id: "exp-michelin-street-food-safari",
@@ -160,7 +160,7 @@ export const EXPERIENCES: Experience[] = [
     featured: true,
     rating: 5.0,
     reviewCount: 193,
-    image: "/images/food/michelin-food.svg",
+    image: "/images/food/michelin-food.jpg",
   },
   {
     id: "exp-michelin-yaowarat-banthat-thong",
@@ -183,6 +183,6 @@ export const EXPERIENCES: Experience[] = [
     featured: false,
     rating: 4.9,
     reviewCount: 112,
-    image: "/images/food/michelin-food.svg",
+    image: "/images/food/michelin-food.jpg",
   },
 ];

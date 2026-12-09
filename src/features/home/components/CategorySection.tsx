@@ -1,9 +1,12 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { Badge, Card, Heading, Icon, Text } from "@/components/astryx";
+import { Badge, Card, Heading, Text } from "@/components/astryx";
 import { Container } from "@/components/shared/Container";
 import { experienceCategories } from "@/config/categories";
-import { Link } from "@/i18n/navigation";
+import {
+  AnimatedServiceCards,
+  type ServiceCardItem,
+} from "./AnimatedServiceCards";
 
 const SERVICE_CARD_COLORS: Record<string, string> = {
   "day-tour": "#b45309", // Saffron Gold
@@ -14,6 +17,15 @@ const SERVICE_CARD_COLORS: Record<string, string> = {
 
 export async function CategorySection() {
   const t = await getTranslations("categories");
+
+  const serviceItems: ServiceCardItem[] = experienceCategories.map((cat) => ({
+    id: cat.id,
+    name: t(`items.${cat.id}.name`),
+    tagline: t(`items.${cat.id}.tagline`),
+    image: cat.image,
+    color: SERVICE_CARD_COLORS[cat.id] ?? "#9a3412",
+    exploreLabel: t("exploreLink"),
+  }));
 
   return (
     <section className="relative z-20 -mt-14 bg-[#f9ebd2] pb-16 pt-6 text-stone-900 md:-mt-20 md:pb-24 md:pt-8">
@@ -68,83 +80,8 @@ export async function CategorySection() {
             </Text>
           </div>
 
-          {/* 4 Scalloped-Arch Envelope Stamp Service Cards */}
-          <div className="grid gap-8 pt-2 sm:grid-cols-2 lg:grid-cols-4">
-            {experienceCategories.map((category) => {
-              const cardBg = SERVICE_CARD_COLORS[category.id] ?? "#9a3412";
-              return (
-                <Link
-                  key={category.id}
-                  href={`/experiences?category=${category.id}`}
-                  className="group flex h-full flex-col transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5"
-                >
-                  {/* Top Scalloped Arch Image Frame */}
-                  <div className="relative mx-auto -mb-10 aspect-[5/4] w-[88%] overflow-hidden">
-                    <div
-                      className="relative h-full w-full overflow-hidden shadow-md"
-                      style={{
-                        clipPath: "url(#bkk-scalloped-arch)",
-                        backgroundColor: cardBg,
-                      }}
-                    >
-                      <Image
-                        src={category.image}
-                        alt={t(`items.${category.id}.name`)}
-                        fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                        sizes="(max-width: 768px) 80vw, 22vw"
-                      />
-                    </div>
-                  </div>
-
-                  {/* V-Cut Envelope Pocket Card with Stamp Border */}
-                  <div className="relative flex flex-1 flex-col">
-                    {/* V-Notch Envelope Lip */}
-                    <div
-                      style={{
-                        backgroundColor: cardBg,
-                        clipPath:
-                          "polygon(0 0, 50% 42px, 100% 0, 100% 100%, 0 100%)",
-                      }}
-                      className="relative flex flex-1 flex-col justify-between overflow-hidden rounded-b-xl border-x-2 border-b-2 border-dashed border-[#f9ebd2]/65 px-5 pb-6 pt-14 text-center text-white shadow-lg"
-                    >
-                      {/* Subtle Mandala Seal Watermark behind Title */}
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none mx-auto -mt-4 mb-2 h-16 w-16 rounded-full border-2 border-dashed border-white/15 bg-white/5"
-                      />
-
-                      <div className="-mt-12 flex flex-1 flex-col justify-between gap-4">
-                        <div className="flex flex-col gap-2">
-                          <Heading
-                            level={3}
-                            weight="bold"
-                            justify="center"
-                            className="!text-lg !text-white"
-                          >
-                            {t(`items.${category.id}.name`)}
-                          </Heading>
-                          <Text
-                            as="p"
-                            size="sm"
-                            justify="center"
-                            className="!text-white/90 leading-relaxed"
-                          >
-                            {t(`items.${category.id}.tagline`)}
-                          </Text>
-                        </div>
-
-                        <span className="inline-flex items-center justify-center gap-1 pt-2 text-xs font-semibold uppercase tracking-wider text-amber-200 underline decoration-amber-200/60 underline-offset-4 transition-colors group-hover:text-white">
-                          {t("exploreLink")}
-                          <Icon icon="chevronRight" size="xsm" />
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
+          {/* Staggered Animated 4K HD Service Cards */}
+          <AnimatedServiceCards items={serviceItems} />
 
           {/* Editorial Welcome / Story Block */}
           <div className="mt-4 grid items-center gap-8 rounded-3xl bg-[#fbf8f1] p-6 shadow-sm md:p-10 lg:grid-cols-12 lg:gap-12">
@@ -152,9 +89,11 @@ export async function CategorySection() {
               <Card padding={2} variant="default" elevation="med">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-amber-50">
                   <Image
-                    src="/images/experiences/day-tour.svg"
-                    alt="Old Town Bangkok Temples"
+                    src="/images/experiences/day-tour.jpg"
+                    alt="Old Town Bangkok Wat Arun Temple"
                     fill
+                    unoptimized
+                    quality={95}
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 40vw"
                   />

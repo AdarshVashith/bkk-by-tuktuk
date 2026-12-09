@@ -21,14 +21,14 @@ const SPOTLIGHTS: SpotlightConfig[] = [
     key: "day",
     categoryId: "day-tour",
     badgeVariant: "orange",
-    image: "/images/experiences/day-tour.svg",
+    image: "/images/experiences/day-tour.jpg",
   },
   {
     id: "night-tours",
     key: "night",
     categoryId: "night-tour",
     badgeVariant: "purple",
-    image: "/images/experiences/night-tour.svg",
+    image: "/images/experiences/night-tour.jpg",
     reverse: true,
   },
   {
@@ -36,14 +36,14 @@ const SPOTLIGHTS: SpotlightConfig[] = [
     key: "shell",
     categoryId: "shell-shuan-shim",
     badgeVariant: "teal",
-    image: "/images/food/shell-shuan-shim.svg",
+    image: "/images/food/shell-shuan-shim.jpg",
   },
   {
     id: "michelin-tours",
     key: "michelin",
     categoryId: "michelin-food",
     badgeVariant: "yellow",
-    image: "/images/food/michelin-food.svg",
+    image: "/images/food/michelin-food.jpg",
     reverse: true,
   },
 ];
