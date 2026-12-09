@@ -12,17 +12,67 @@ export async function Footer() {
 
   return (
     <footer className="relative bg-[#f5f4f0] text-stone-800">
-      {/* Top Bangkok Skyline Silhouette Cutout rising over the previous section */}
+      {/* Top Bangkok Skyline & TukTuk Silhouette Cutout rising over FAQ */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-14 h-16 w-full overflow-hidden md:-top-20 md:h-24"
+        className="pointer-events-none absolute inset-x-0 -top-20 h-20 w-full overflow-hidden md:-top-28 md:h-28"
       >
         <svg
-          viewBox="0 0 1440 120"
+          viewBox="0 0 1440 140"
           preserveAspectRatio="none"
           className="block h-full w-full fill-[#f5f4f0]"
         >
-          <path d="M0,120 L0,92 C110,84 190,62 280,68 C330,71 360,82 410,80 L418,54 L424,54 L424,38 L428,24 L432,38 L432,54 L438,54 L446,80 C490,82 540,68 610,72 C655,75 685,84 720,82 L732,46 L740,22 L746,6 L752,22 L760,46 L772,82 C820,80 865,64 930,62 C985,60 1030,76 1085,78 L1095,58 L1115,58 L1115,48 L1132,48 L1138,58 L1145,78 C1210,78 1280,66 1355,72 C1395,75 1420,82 1440,86 L1440,120 Z" />
+          {/* Base rolling riverfront horizon */}
+          <path d="M0,140 L0,104 C160,92 310,98 470,102 C640,106 820,90 1010,96 C1190,102 1320,92 1440,98 L1440,140 Z" />
+
+          {/* Left: Grand Palace multi-tiered Thai roofs with chofah finials */}
+          <path d="M72,102 L72,82 L94,68 L116,82 L116,102 Z" />
+          <path d="M126,102 L126,74 L144,58 L158,42 L162,22 L166,42 L180,58 L198,74 L198,102 Z" />
+          <path d="M144,58 L138,50 M180,58 L186,50" stroke="#f5f4f0" strokeWidth="3" strokeLinecap="round" />
+          <path d="M206,102 L206,78 L226,64 L246,78 L246,102 Z" />
+          {/* Golden Chedi silhouette */}
+          <path d="M264,102 L268,74 L274,52 L278,24 L282,52 L288,74 L292,102 Z" />
+
+          {/* Left-Center: Classic Bangkok TukTuk Silhouette */}
+          <g transform="translate(340 58)">
+            <path d="M6,34 C6,22 14,14 26,14 L52,14 C62,14 70,22 70,34 L70,44 L6,44 Z" />
+            <path d="M14,16 L22,2 L52,2 L60,16 Z" />
+            <circle cx="18" cy="44" r="7" />
+            <circle cx="56" cy="44" r="7" />
+          </g>
+
+          {/* Center: Wat Arun Stepped Prang & 4 Corner Spires */}
+          <path d="M634,104 L638,80 L644,68 L650,80 L654,104 Z" />
+          <path d="M666,104 L672,72 L684,54 L692,32 L696,10 L700,32 L708,54 L720,72 L726,104 Z" />
+          <path d="M738,104 L742,80 L748,68 L754,80 L758,104 Z" />
+
+          {/* Center-Right: Giant Swing (Sao Chingcha) */}
+          <path d="M810,102 L818,36 L824,36 L818,102 Z" />
+          <path d="M858,102 L850,36 L856,36 L864,102 Z" />
+          <path d="M812,34 L862,34 L860,42 L814,42 Z" />
+
+          {/* Asiatique Riverside Ferris Wheel */}
+          <g transform="translate(935 56)" stroke="#f5f4f0" fill="none">
+            <circle cx="0" cy="0" r="24" strokeWidth="3.5" />
+            <circle cx="0" cy="0" r="6" fill="#f5f4f0" />
+            <path d="M-16,18 L0,0 L16,18 M-24,0 L24,0 M0,-24 L0,24 M-17,-17 L17,17 M17,-17 L-17,17" strokeWidth="1.8" />
+            <path d="M-12,44 L0,0 L12,44" strokeWidth="3.5" />
+          </g>
+
+          {/* Right: Mahanakhon Pixelated Tower & Modern Bangkok Skyline */}
+          <path d="M1020,100 L1020,56 L1042,56 L1042,100 Z" />
+          <path d="M1052,100 L1052,22 L1078,22 L1078,44 L1070,44 L1070,56 L1078,56 L1078,100 Z" />
+          <path d="M1088,100 L1088,48 L1112,48 L1112,100 Z" />
+
+          {/* Far Right: Rama VIII Cable-Stayed Bridge & Palm Trees */}
+          <path d="M1196,100 L1200,26 L1205,26 L1209,100 Z" />
+          <path d="M1140,96 L1202,30 L1264,96" stroke="#f5f4f0" strokeWidth="2" fill="none" />
+          <path d="M1158,96 L1202,42 L1246,96" stroke="#f5f4f0" strokeWidth="1.5" fill="none" />
+          <g transform="translate(1310 66)">
+            <rect x="-2" y="8" width="4" height="28" />
+            <path d="M0,10 C-14,4 -22,12 -24,18 C-16,14 -8,14 0,12 C8,14 16,14 24,18 C22,12 14,4 0,10 Z" />
+            <path d="M0,10 C-10,-2 -18,0 -20,6 C-12,4 -5,6 0,10 C5,6 12,4 20,6 C18,0 10,-2 0,10 Z" />
+          </g>
         </svg>
       </div>
 
