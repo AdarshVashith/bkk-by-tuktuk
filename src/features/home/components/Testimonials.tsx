@@ -13,7 +13,7 @@ export async function Testimonials() {
   }>;
 
   return (
-    <section className="py-14 md:py-20">
+    <section className="bg-[#fbf8f1] py-14 md:py-20">
       <Container>
         <div className="flex flex-col gap-10">
           <SectionHeading
