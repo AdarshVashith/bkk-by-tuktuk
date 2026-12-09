@@ -11,20 +11,22 @@
 @layer astryx-theme {
   :root,
   [data-astryx-theme="neutral"] {
-    /* BKK by TukTuk Brand Tokens */
-    --bkk-gold: #d97706;
-    --bkk-gold-light: #fef3c7;
-    --bkk-gold-dark: #b45309;
-    --bkk-teal: #0f766e;
-    --bkk-teal-light: #ccfbf1;
-    --bkk-midnight: #0f172a;
-    --bkk-cream: #fffdf7;
+    /* BKK by TukTuk Editorial Travel Palette */
+    --bkk-cream: #fbf8f1;
+    --bkk-river-teal: #a9c6d2;
+    --bkk-terracotta: #9a3412;
+    --bkk-gold: #eab308;
+    --bkk-ink: #1c1917;
 
-    /* Map primary Astryx accent to Bangkok Royal Saffron / Gold */
-    --color-accent: #d97706;
-    --color-accent-muted: #fef3c7;
-    --color-icon-accent: #b45309;
-    --color-background-body: #fffdf7;
+    /* Astryx Typography & Color Token Overrides */
+    --font-family-heading: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    --font-family-body: "Figtree", system-ui, -apple-system, sans-serif;
+
+    --color-accent: #9a3412;
+    --color-accent-muted: #ffedd5;
+    --color-icon-accent: #9a3412;
+    --color-background-body: #fbf8f1;
+    --color-text-primary: #1c1917;
   }
 
   [data-theme="dark"] [data-astryx-theme="neutral"],

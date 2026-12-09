@@ -21,7 +21,7 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-amber-200/70 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/90">
+    <header className="sticky top-0 z-40 border-b border-stone-200/70 bg-[#fbf8f1]/95 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-2 sm:px-4 lg:px-6">
         <TopNav
           label="Primary navigation"
@@ -33,19 +33,14 @@ export function Header() {
               <Image
                 src="/logos/bkk-logo.svg"
                 alt={siteConfig.name}
-                width={36}
-                height={36}
-                className="h-9 w-9 shrink-0 rounded-lg"
+                width={34}
+                height={34}
+                className="h-8.5 w-8.5 shrink-0 rounded-lg"
                 priority
               />
-              <div className="flex flex-col leading-tight">
-                <Text weight="bold" size="base">
-                  {siteConfig.name}
-                </Text>
-                <Text size="xsm" color="secondary" className="hidden sm:inline">
-                  Bangkok · Private Tours
-                </Text>
-              </div>
+              <Text weight="bold" size="base" className="tracking-tight text-stone-900">
+                {siteConfig.name}
+              </Text>
             </Link>
           }
           centerContent={
@@ -54,7 +49,7 @@ export function Header() {
                 <Link
                   key={item.key}
                   href={item.href}
-                  className="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-amber-50 hover:text-amber-700 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-amber-400"
+                  className="rounded-full px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-stone-700 transition-colors hover:bg-orange-100/70 hover:text-[#9a3412]"
                 >
                   {t(item.key)}
                 </Link>
