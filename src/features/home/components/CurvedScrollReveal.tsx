@@ -30,8 +30,9 @@ export function CurvedScrollReveal({
     const computeTarget = () => {
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 900;
-      // 0 before entering bottom of viewport, 1 once comfortably scrolled into view
-      const raw = (vh - rect.top) / (vh * 0.65);
+      // Reveal the full curve quickly as soon as the heading enters view (~240px of scroll)
+      const revealDistance = Math.min(240, vh * 0.28);
+      const raw = (vh - rect.top) / revealDistance;
       return Math.max(0, Math.min(1, raw));
     };
 
