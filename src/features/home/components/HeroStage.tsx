@@ -29,22 +29,32 @@ export function HeroStage({ title, subtitle, primaryCta }: HeroStageProps) {
     }
 
     let rafId = 0;
-    const updateProgress = () => {
-      rafId = 0;
-      const y = window.scrollY;
-      // Smoothly reveal content between 12px and 160px of scroll
-      const raw = (y - 12) / 148;
-      const progress = Math.max(0, Math.min(1, raw));
-      el.style.setProperty("--hero-progress", progress.toFixed(4));
+    let current = Math.max(0, Math.min(1, (window.scrollY - 8) / 130));
+    let target = current;
+    el.style.setProperty("--hero-progress", current.toFixed(4));
+
+    const tick = () => {
+      const diff = target - current;
+      if (Math.abs(diff) < 0.0008) {
+        current = target;
+        el.style.setProperty("--hero-progress", current.toFixed(4));
+        rafId = 0;
+        return;
+      }
+
+      // Exponential damping for liquid-smooth 120fps interpolation
+      current += diff * 0.18;
+      el.style.setProperty("--hero-progress", current.toFixed(4));
+      rafId = window.requestAnimationFrame(tick);
     };
 
     const onScroll = () => {
+      target = Math.max(0, Math.min(1, (window.scrollY - 8) / 130));
       if (!rafId) {
-        rafId = window.requestAnimationFrame(updateProgress);
+        rafId = window.requestAnimationFrame(tick);
       }
     };
 
-    updateProgress();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
@@ -56,7 +66,7 @@ export function HeroStage({ title, subtitle, primaryCta }: HeroStageProps) {
     <section
       ref={stageRef}
       style={{ "--hero-progress": 0 } as React.CSSProperties}
-      className="relative h-[135svh] bg-[#0b67b8]"
+      className="relative h-[140svh] bg-[#0b67b8]"
     >
       {/* Sticky 100svh viewport frame for 120fps GPU-composited scrubbing */}
       <div className="sticky top-0 flex h-[100svh] flex-col justify-end overflow-hidden bg-[#0b67b8]">
@@ -74,14 +84,14 @@ export function HeroStage({ title, subtitle, primaryCta }: HeroStageProps) {
           />
           {/* Deep cobalt-navy scrim fades in smoothly as user scrolls */}
           <div
-            className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-[#06284a]/95 via-[#073663]/65 to-transparent will-change-[opacity]"
+            className="absolute inset-x-0 bottom-0 h-[66%] bg-gradient-to-t from-[#06284a]/95 via-[#073663]/70 to-transparent will-change-[opacity]"
             style={{ opacity: "var(--hero-progress)" }}
           />
         </div>
 
         {/* Subtle scroll cue visible only before scrolling */}
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-6 z-20 flex justify-center will-change-[opacity]"
+          className="pointer-events-none absolute inset-x-0 bottom-20 z-20 flex justify-center will-change-[opacity] md:bottom-24"
           style={{ opacity: "max(0, calc(1 - var(--hero-progress) * 5))" }}
         >
           <div className="flex items-center gap-1.5 rounded-full border border-white/25 bg-stone-950/65 px-4 py-1.5 text-xs font-medium tracking-wide text-white shadow-md backdrop-blur-md">
@@ -90,14 +100,14 @@ export function HeroStage({ title, subtitle, primaryCta }: HeroStageProps) {
           </div>
         </div>
 
-        {/* Center-bottom editorial copy: reveals smoothly on light scroll */}
-        <Container className="relative z-10 pb-10 md:pb-14">
+        {/* Center-bottom editorial copy with generous clearance above torn-paper edge */}
+        <Container className="relative z-10 pb-24 md:pb-32">
           <div
             className="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center will-change-[transform,opacity]"
             style={{
               opacity: "var(--hero-progress)",
               transform:
-                "translate3d(0, calc((1 - var(--hero-progress)) * 32px), 0)",
+                "translate3d(0, calc((1 - var(--hero-progress)) * 28px), 0)",
             }}
           >
             <Heading
