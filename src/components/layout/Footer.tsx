@@ -142,10 +142,10 @@ export async function Footer() {
         </div>
       </Container>
 
-      {/* Centered Monochrome Bangkok Sketch with feathered edges & ~10% reduced height */}
+      {/* Centered Monochrome Bangkok Sketch: 72% width, compact height, feathered edges */}
       <div className="relative w-full overflow-hidden">
         <div
-          className="relative mx-auto w-[96%] overflow-hidden md:w-[72%]"
+          className="relative mx-auto h-[155px] w-[96%] overflow-hidden sm:h-[180px] md:h-[205px] md:w-[72%]"
           style={{
             maskImage:
               "radial-gradient(ellipse 92% 92% at 50% 62%, black 58%, transparent 100%)",
@@ -156,11 +156,11 @@ export async function Footer() {
           <Image
             src="/images/bangkok/footer-skyline-sketch.jpg"
             alt="Architectural sketch of Bangkok skyline including Grand Palace, Wat Arun, and a TukTuk"
-            width={1344}
-            height={756}
+            fill
             unoptimized
             quality={95}
-            className="-mt-[27%] block h-auto w-full mix-blend-multiply"
+            sizes="72vw"
+            className="object-cover object-bottom mix-blend-multiply"
           />
         </div>
       </div>
