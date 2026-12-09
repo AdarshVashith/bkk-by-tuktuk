@@ -9,10 +9,10 @@ import {
 } from "./AnimatedServiceCards";
 
 const SERVICE_CARD_COLORS: Record<string, string> = {
-  "day-tour": "#b45309", // Saffron Gold
-  "night-tour": "#1e293b", // Midnight Bangkok
-  "shell-shuan-shim": "#0f766e", // Chao Phraya Teal
-  "michelin-food": "#9a3412", // Terracotta
+  "day-tour": "#4E5A3E", // English Sage Olive
+  "night-tour": "#3F4E5A", // Muted English Slate
+  "shell-shuan-shim": "#8E5246", // Dusty English Rosewood
+  "michelin-food": "#9A744B", // Warm Antique Ochre
 };
 
 export async function CategorySection() {
