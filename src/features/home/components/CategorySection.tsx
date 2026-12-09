@@ -1,12 +1,12 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { Badge, Card, Heading, Text } from "@/components/astryx";
+import { Badge, Heading, Text } from "@/components/astryx";
 import { Container } from "@/components/shared/Container";
 import { experienceCategories } from "@/config/categories";
 import {
   AnimatedServiceCards,
   type ServiceCardItem,
 } from "./AnimatedServiceCards";
+import { BangkokRouteMapSvg } from "./BangkokRouteMapSvg";
 
 const SERVICE_CARD_COLORS: Record<string, string> = {
   "day-tour": "#4E5A3E", // English Sage Olive
@@ -53,7 +53,7 @@ export async function CategorySection() {
       </svg>
 
       <Container>
-        <div className="flex flex-col gap-12 pt-4">
+        <div className="flex flex-col gap-14 pt-4">
           {/* Editorial Heading + Tilted Stamp Badge */}
           <div className="mx-auto flex max-w-2xl flex-col items-center gap-3 text-center">
             <Heading
@@ -83,25 +83,13 @@ export async function CategorySection() {
           {/* Staggered Animated 4K HD Service Cards */}
           <AnimatedServiceCards items={serviceItems} />
 
-          {/* Editorial Welcome / Story Block */}
-          <div className="mt-4 grid items-center gap-8 rounded-3xl bg-[#fbf8f1] p-6 shadow-sm md:p-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-5">
-              <Card padding={2} variant="default" elevation="med">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-amber-50">
-                  <Image
-                    src="/images/experiences/day-tour.jpg"
-                    alt="Old Town Bangkok Wat Arun Temple"
-                    fill
-                    unoptimized
-                    quality={95}
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                  />
-                </div>
-              </Card>
+          {/* Open Editorial Bangkok Map (Left) + Story Copy (Right) — No Box */}
+          <div className="grid items-center gap-8 pt-4 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-6">
+              <BangkokRouteMapSvg />
             </div>
 
-            <div className="flex flex-col gap-4 lg:col-span-7">
+            <div className="flex flex-col gap-4 lg:col-span-6">
               <Heading
                 level={3}
                 type="display-3"
