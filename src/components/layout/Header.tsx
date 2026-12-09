@@ -87,7 +87,7 @@ export function Header() {
                   <Link
                     key={item.key}
                     href={item.href}
-                    className="rounded-full px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-stone-700 transition-colors hover:bg-orange-100/70 hover:text-[#9a3412]"
+                    className="rounded-full px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-stone-700 transition-colors hover:bg-[#fdecd7] hover:text-[#9a3412]"
                   >
                     {t(item.key)}
                   </Link>

@@ -51,7 +51,7 @@ export function MobileNavigation() {
                   key={item.key}
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className="rounded-lg px-3 py-2.5 text-base font-medium text-primary transition-colors hover:bg-amber-50 dark:hover:bg-slate-800"
+                  className="rounded-full px-3.5 py-2.5 text-base font-medium text-stone-700 transition-colors hover:bg-[#fdecd7] hover:text-[#9a3412]"
                 >
                   {t(item.key)}
                 </Link>
