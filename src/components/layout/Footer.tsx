@@ -142,25 +142,27 @@ export async function Footer() {
         </div>
       </Container>
 
-      {/* Centered Monochrome Bangkok Sketch: 72% width, compact height, feathered edges */}
+      {/* Centered Monochrome Bangkok Sketch: full 72% width, no cropping, soft top & edge fade */}
       <div className="relative w-full overflow-hidden">
         <div
-          className="relative mx-auto h-[155px] w-[96%] overflow-hidden sm:h-[180px] md:h-[205px] md:w-[72%]"
+          className="relative mx-auto w-[96%] overflow-hidden md:w-[72%]"
           style={{
             maskImage:
-              "radial-gradient(ellipse 92% 92% at 50% 62%, black 58%, transparent 100%)",
+              "linear-gradient(to bottom, transparent 18%, black 46%, black 100%), linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)",
+            maskComposite: "intersect",
             WebkitMaskImage:
-              "radial-gradient(ellipse 92% 92% at 50% 62%, black 58%, transparent 100%)",
+              "linear-gradient(to bottom, transparent 18%, black 46%, black 100%), linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)",
+            WebkitMaskComposite: "source-in",
           }}
         >
           <Image
             src="/images/bangkok/footer-skyline-sketch.jpg"
             alt="Architectural sketch of Bangkok skyline including Grand Palace, Wat Arun, and a TukTuk"
-            fill
+            width={1344}
+            height={756}
             unoptimized
             quality={95}
-            sizes="72vw"
-            className="object-cover object-bottom mix-blend-multiply"
+            className="-mt-[24%] block h-auto w-full mix-blend-multiply"
           />
         </div>
       </div>
