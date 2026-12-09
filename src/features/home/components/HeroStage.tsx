@@ -56,11 +56,11 @@ export function HeroStage({ title, subtitle, primaryCta }: HeroStageProps) {
     <section
       ref={stageRef}
       style={{ "--hero-progress": 0 } as React.CSSProperties}
-      className="relative h-[135svh] bg-stone-950"
+      className="relative h-[135svh] bg-[#0b67b8]"
     >
       {/* Sticky 100svh viewport frame for 120fps GPU-composited scrubbing */}
-      <div className="sticky top-0 flex h-[100svh] flex-col justify-end overflow-hidden bg-stone-950">
-        {/* Full-width photorealistic Bangkok golden-hour banner */}
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-end overflow-hidden bg-[#0b67b8]">
+        {/* Full-width widescreen Bangkok editorial poster banner */}
         <div
           className="pointer-events-none absolute inset-0 will-change-transform"
           style={{
@@ -70,7 +70,7 @@ export function HeroStage({ title, subtitle, primaryCta }: HeroStageProps) {
         >
           <Image
             src="/images/hero/bangkok-banner.jpg"
-            alt="Real Bangkok golden hour along the Chao Phraya River with Wat Arun and a classic TukTuk"
+            alt="BANGKOK — Wat Phra Kaew Yaksha guardian, Grand Palace roof, and TukTuk"
             fill
             priority
             unoptimized
@@ -78,9 +78,9 @@ export function HeroStage({ title, subtitle, primaryCta }: HeroStageProps) {
             sizes="100vw"
             className="object-cover object-center"
           />
-          {/* Cinematic dark scrim fades in smoothly as user scrolls so white text stays crisp */}
+          {/* Deep cobalt-navy scrim fades in smoothly as user scrolls */}
           <div
-            className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-stone-950/90 via-stone-950/55 to-transparent will-change-[opacity]"
+            className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-[#06284a]/95 via-[#073663]/65 to-transparent will-change-[opacity]"
             style={{ opacity: "var(--hero-progress)" }}
           />
         </div>
