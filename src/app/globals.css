@@ -1,26 +1,41 @@
-@import "tailwindcss";
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+@import "@astryxdesign/core/tailwind-theme.css";
+@import "tailwindcss/utilities.css" layer(utilities);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer astryx-theme {
+  :root,
+  [data-astryx-theme="neutral"] {
+    /* BKK by TukTuk Brand Tokens */
+    --bkk-gold: #d97706;
+    --bkk-gold-light: #fef3c7;
+    --bkk-gold-dark: #b45309;
+    --bkk-teal: #0f766e;
+    --bkk-teal-light: #ccfbf1;
+    --bkk-midnight: #0f172a;
+    --bkk-cream: #fffdf7;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Map primary Astryx accent to Bangkok Royal Saffron / Gold */
+    --color-accent: #d97706;
+    --color-accent-muted: #fef3c7;
+    --color-icon-accent: #b45309;
+    --color-background-body: #fffdf7;
+  }
+
+  [data-theme="dark"] [data-astryx-theme="neutral"],
+  [data-astryx-theme="neutral"][data-theme="dark"] {
+    --color-accent: #f59e0b;
+    --color-accent-muted: rgba(245, 158, 11, 0.16);
+    --color-icon-accent: #fbbf24;
+    --color-background-body: #0c1220;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html {
+  scroll-behavior: smooth;
 }

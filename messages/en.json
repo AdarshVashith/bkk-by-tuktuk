@@ -1,0 +1,187 @@
+{
+  "metadata": {
+    "title": "BKK by TukTuk — Curated Bangkok TukTuk & Culinary Tours",
+    "description": "Explore Bangkok by private TukTuk: royal temple day tours, neon Chinatown night rides, Shell Shuan Shim street legends, and Michelin-recognized dining."
+  },
+  "nav": {
+    "home": "Home",
+    "experiences": "Experiences",
+    "dayTours": "Day Tours",
+    "nightTours": "Night Tours",
+    "foodTours": "Food Tours",
+    "faq": "FAQ",
+    "whatsapp": "WhatsApp",
+    "bookNow": "Book Now",
+    "languageLabel": "Select language",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu"
+  },
+  "hero": {
+    "eyebrow": "Private Curated TukTuk Experiences",
+    "title": "Bangkok, Unfiltered — From Golden Temples to Neon Street Woks",
+    "subtitle": "Skip tourist traps and traffic stress. Ride with vetted local storytellers in custom TukTuks to Old Town landmarks, Shell Shuan Shim legends, and Michelin-recognized night stalls.",
+    "primaryCta": "Explore Experiences",
+    "secondaryCta": "Chat on WhatsApp",
+    "trustLine": "100% Private Rides · English & Multilingual Guides · Hotel Pickup Available",
+    "stat1Value": "4.9★",
+    "stat1Label": "Guest Rating",
+    "stat2Value": "8",
+    "stat2Label": "Curated Routes",
+    "stat3Value": "100%",
+    "stat3Label": "Private TukTuk"
+  },
+  "categories": {
+    "eyebrow": "Four Ways to Ride",
+    "title": "Choose Your Bangkok Rhythm",
+    "subtitle": "Every route is timed around Bangkok's light, temple hours, and kitchen peak times.",
+    "exploreLink": "Browse category",
+    "items": {
+      "day-tour": {
+        "name": "Day Tours",
+        "tagline": "Temples, canals & Old Town heritage before the afternoon heat."
+      },
+      "night-tour": {
+        "name": "Night Tours",
+        "tagline": "Illuminated stupas, flower markets & Yaowarat neon after dark."
+      },
+      "shell-shuan-shim": {
+        "name": "Shell Shuan Shim",
+        "tagline": "Thailand's original heritage culinary seal — 60+ years of local legends."
+      },
+      "michelin-food": {
+        "name": "Michelin Food",
+        "tagline": "Bib Gourmand & Michelin-listed street kitchens without the 2-hour queue."
+      }
+    }
+  },
+  "featured": {
+    "eyebrow": "Guest Favorites",
+    "title": "Signature TukTuk Experiences",
+    "subtitle": "Handpicked routes combining iconic sights, hidden alleys, and unforgettable Thai flavors.",
+    "viewAll": "View All Experiences"
+  },
+  "spotlights": {
+    "day": {
+      "eyebrow": "Morning & Afternoon",
+      "title": "Day Tours: Sacred Bangkok & Old Town Secrets",
+      "subtitle": "Beat the crowds at Wat Pho and Wat Arun, glide past Rattanakosin shrines, and pause for iced Thai coffee in century-old shophouses.",
+      "cta": "See Day Tours"
+    },
+    "night": {
+      "eyebrow": "After Sunset",
+      "title": "Night Tours: Neon Yaowarat & Midnight Flower Market",
+      "subtitle": "When the heat drops, Bangkok glows. Cruise past lit-up chedis, weave through Pak Khlong Talat flower stalls, and end at a riverside viewpoint.",
+      "cta": "See Night Tours"
+    },
+    "shell": {
+      "eyebrow": "Heritage Gastronomy",
+      "title": "Shell Shuan Shim: Thailand's Trusted Street Seal",
+      "subtitle": "Long before global guides arrived, Shell Shuan Shim certified Thailand's finest family kitchens. Taste multi-generation recipes by TukTuk.",
+      "cta": "Explore Shell Shuan Shim"
+    },
+    "michelin": {
+      "eyebrow": "Bib Gourmand & Selected",
+      "title": "Michelin Food Trail by TukTuk",
+      "subtitle": "From smoky charcoal pad see ew to Michelin-recognized crab omelettes and mango sticky rice — curated routes with zero guesswork.",
+      "cta": "Explore Michelin Trail"
+    }
+  },
+  "whyUs": {
+    "eyebrow": "Why BKK by TukTuk",
+    "title": "Built for Curious Travelers, Not Tour Buses",
+    "subtitle": "We design every ride like a local friend showing you their favorite corners of the city.",
+    "items": [
+      {
+        "title": "Private Electric & Classic TukTuks",
+        "description": "Every booking gets your own TukTuk with seatbelts, rain canopies, and chilled drinking water."
+      },
+      {
+        "title": "Vetted Culinary Access",
+        "description": "Direct relationships with heritage Shell Shuan Shim and Michelin-recognized kitchens mean smoother seating and fresher plates."
+      },
+      {
+        "title": "Transparent Fixed Pricing",
+        "description": "No haggling, no gem-shop detours, and no surprise surcharges. What you see is what you pay."
+      },
+      {
+        "title": "Flexible Pace & Photo Stops",
+        "description": "Pause longer at a temple mural or an alley market whenever inspiration strikes."
+      }
+    ]
+  },
+  "testimonials": {
+    "eyebrow": "Traveler Stories",
+    "title": "Loved by First-Timers & Returning Foodies",
+    "subtitle": "Real notes from guests who explored Bangkok with our crew.",
+    "items": [
+      {
+        "quote": "Best evening of our entire Thailand trip. Zipping through Chinatown in a private TukTuk and eating at three Shell Shuan Shim spots we would never have found alone.",
+        "author": "Hannah & Liam K.",
+        "origin": "Melbourne, Australia",
+        "tour": "Yaowarat Neon & Shell Shuan Shim Trail"
+      },
+      {
+        "quote": "Our guide timed Wat Pho and the flower market to perfection. Zero tourist traps, super safe driving, and the Michelin Bib Gourmand noodles were unreal.",
+        "author": "Kenji T.",
+        "origin": "Tokyo, Japan",
+        "tour": "Michelin Street Food & Old Town Night Ride"
+      },
+      {
+        "quote": "Traveling with parents can be tricky in Bangkok heat, but having a dedicated TukTuk waiting outside every stop made the morning temple tour effortless.",
+        "author": "Nadia R.",
+        "origin": "Dubai, UAE",
+        "tour": "Royal Rattanakosin Morning TukTuk"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Good to Know",
+    "title": "Frequently Asked Questions",
+    "subtitle": "Everything you need to know before hopping aboard.",
+    "items": [
+      {
+        "question": "How many guests fit in one TukTuk?",
+        "answer": "Each private TukTuk comfortably seats up to 3 adults (or 2 adults and 2 small children). Larger groups travel together in a convoy of TukTuks with coordinated guides."
+      },
+      {
+        "question": "Is hotel pickup included?",
+        "answer": "Yes, complimentary pickup is included for hotels in Central Bangkok (Sukhumvit, Silom, Sathorn, Siam, Riverside, and Old Town). Outside zones can meet at a convenient BTS/MRT station."
+      },
+      {
+        "question": "Are food tastings included in food tours?",
+        "answer": "Yes! Both Shell Shuan Shim and Michelin Food tours include curated tasting portions at 4–6 stops, bottled water, and local Thai herbal drinks."
+      },
+      {
+        "question": "What happens if it rains?",
+        "answer": "Our TukTuks are equipped with roll-down clear rain canopies, and we adjust stops smoothly to covered markets and indoor shophouses if a tropical shower passes."
+      },
+      {
+        "question": "Can dietary restrictions be accommodated?",
+        "answer": "Let us know via WhatsApp before your ride if you are vegetarian, pescatarian, halal-friendly, or have allergies so we can tailor your tasting stops."
+      }
+    ]
+  },
+  "catalogue": {
+    "eyebrow": "Curated Catalogue",
+    "title": "All Bangkok TukTuk Experiences",
+    "subtitle": "Filter by tour style or culinary focus. Every experience is private, vetted, and ready to book via WhatsApp.",
+    "allCategories": "All Experiences",
+    "resultsCount": "{count} experiences available",
+    "emptyTitle": "No experiences match this filter",
+    "emptyDescription": "Try selecting All Experiences to view our full Bangkok lineup.",
+    "resetFilter": "Show All",
+    "perPerson": "per guest",
+    "privateRide": "Private TukTuk",
+    "bookCta": "Inquire / Book",
+    "viewDetails": "Details",
+    "detailPlaceholderTitle": "Experience Preview",
+    "detailPlaceholderBody": "Full interactive booking calendar and instant checkout arrive in Day 2. Meanwhile, message us on WhatsApp to reserve this route immediately."
+  },
+  "footer": {
+    "description": "Curated private TukTuk adventures across Bangkok's temples, night markets, and heritage street kitchens.",
+    "exploreTitle": "Explore",
+    "contactTitle": "Contact & Hours",
+    "copyright": "© {year} BKK by TukTuk. All rights reserved.",
+    "languagesSupported": "Available in EN · JA · KO · ZH · AR"
+  }
+}

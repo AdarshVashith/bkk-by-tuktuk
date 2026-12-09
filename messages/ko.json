@@ -1,0 +1,187 @@
+{
+  "metadata": {
+    "title": "BKK by TukTuk — 방콕 프라이빗 툭툭 & 미식 투어",
+    "description": "프라이빗 툭툭으로 즐기는 방콕 사원 데이 투어, 야오와랏 야시장 나이트 투어, 셸 추안 침 노포 및 미슐랭 길거리 음식."
+  },
+  "nav": {
+    "home": "홈",
+    "experiences": "투어 목록",
+    "dayTours": "데이 투어",
+    "nightTours": "나이트 투어",
+    "foodTours": "푸드 투어",
+    "faq": "자주 묻는 질문",
+    "whatsapp": "WhatsApp",
+    "bookNow": "예약하기",
+    "languageLabel": "언어 선택",
+    "openMenu": "메뉴 열기",
+    "closeMenu": "메뉴 닫기"
+  },
+  "hero": {
+    "eyebrow": "프라이빗 큐레이션 툭툭 투어",
+    "title": "황금빛 사원부터 네온 야시장까지 — 진짜 방콕을 달리는 여행",
+    "subtitle": "관광객 바가지와 교통 체증 없이, 현지 스토리텔러와 함께 구시가지 명소, 셸 추안 침 노포, 미슐랭 선정 야시장을 툭툭으로 누비세요.",
+    "primaryCta": "투어 둘러보기",
+    "secondaryCta": "WhatsApp 문의",
+    "trustLine": "100% 프라이빗 탑승 · 다국어 가이드 · 호텔 픽업 가능",
+    "stat1Value": "4.9★",
+    "stat1Label": "고객 평점",
+    "stat2Value": "8",
+    "stat2Label": "큐레이션 루트",
+    "stat3Value": "100%",
+    "stat3Label": "프라이빗 툭툭"
+  },
+  "categories": {
+    "eyebrow": "4가지 테마",
+    "title": "나만의 방콕 리듬 선택하기",
+    "subtitle": "방콕의 빛과 사원 운영 시간, 가장 맛있는 골든타임에 맞춘 코스입니다.",
+    "exploreLink": "카테고리 보기",
+    "items": {
+      "day-tour": {
+        "name": "데이 투어",
+        "tagline": "한낮 더위 전, 사원과 구시가지의 문화유산을 만나는 시간."
+      },
+      "night-tour": {
+        "name": "나이트 투어",
+        "tagline": "조명이 켜진 불탑, 새벽 꽃시장, 야오와랏 네온 거리."
+      },
+      "shell-shuan-shim": {
+        "name": "셸 추안 침",
+        "tagline": "60년 전통의 태국 원조 미식 인증 노포 투어."
+      },
+      "michelin-food": {
+        "name": "미슐랭 푸드",
+        "tagline": "긴 줄 없이 즐기는 빕 구르망 & 미슐랭 선정 길거리 맛집."
+      }
+    }
+  },
+  "featured": {
+    "eyebrow": "인기 코스",
+    "title": "시그니처 툭툭 투어",
+    "subtitle": "명소와 숨은 골목, 잊지 못할 태국 미식을 담은 대표 루트입니다.",
+    "viewAll": "전체 투어 보기"
+  },
+  "spotlights": {
+    "day": {
+      "eyebrow": "오전 & 오후",
+      "title": "데이 투어: 성스러운 방콕 & 구시가지의 비밀",
+      "subtitle": "붐비기 전 왓 포와 왓 아룬을 둘러보고, 백 년 된 상가에서 아이스 타이 커피를 즐기세요.",
+      "cta": "데이 투어 보기"
+    },
+    "night": {
+      "eyebrow": "일몰 이후",
+      "title": "나이트 투어: 야오와랏 네온 & 미드나잇 꽃시장",
+      "subtitle": "해가 지면 빛나는 방콕의 사원과 팍 클롱 딸랏 꽃시장을 시원한 밤바람과 함께 달립니다.",
+      "cta": "나이트 투어 보기"
+    },
+    "shell": {
+      "eyebrow": "전통 미식",
+      "title": "셸 추안 침: 태국이 보증하는 진짜 노포",
+      "subtitle": "세계적인 가이드 이전부터 태국 미식가들이 인정한 대를 이은 맛집들을 툭툭으로 순회합니다.",
+      "cta": "셸 추안 침 보기"
+    },
+    "michelin": {
+      "eyebrow": "빕 구르망 & 셀렉티드",
+      "title": "툭툭으로 떠나는 미슐랭 푸드 트레일",
+      "subtitle": "불맛 가득한 팟씨유부터 미슐랭 선정 길거리 요리까지 완벽하게 큐레이션했습니다.",
+      "cta": "미슐랭 코스 보기"
+    }
+  },
+  "whyUs": {
+    "eyebrow": "BKK by TukTuk만의 가치",
+    "title": "단체 버스가 아닌 호기심 많은 여행자를 위해",
+    "subtitle": "현지 친구가 아끼는 동네를 소개하듯 정성껏 코스를 설계합니다.",
+    "items": [
+      {
+        "title": "프라이빗 전기 & 클래식 툭툭",
+        "description": "안전벨트, 우천 캐노피, 시원한 생수가 구비된 전용 툭툭이 배정됩니다."
+      },
+      {
+        "title": "검증된 미식 네트워크",
+        "description": "셸 추안 침 및 미슐랭 선정 맛집과의 협력으로 더욱 매끄럽게 즐길 수 있습니다."
+      },
+      {
+        "title": "투명한 정찰제 요금",
+        "description": "흥정이나 쇼핑 강요, 숨겨진 추가 요금이 전혀 없습니다."
+      },
+      {
+        "title": "자유로운 속도와 포토 스톱",
+        "description": "마음에 드는 사원이나 골목에서 언제든 멈춰 사진을 남길 수 있습니다."
+      }
+    ]
+  },
+  "testimonials": {
+    "eyebrow": "여행자 후기",
+    "title": "처음 방문한 분도, 미식가도 반한 투어",
+    "subtitle": "저희 크루와 함께 방콕을 여행한 분들의 생생한 후기입니다.",
+    "items": [
+      {
+        "quote": "태국 여행 중 최고의 밤이었어요. 혼자서는 절대 못 찾았을 셸 추안 침 맛집 세 곳을 툭툭으로 누볐습니다.",
+        "author": "Hannah & Liam K.",
+        "origin": "호주 멜버른",
+        "tour": "야오와랏 네온 & 셸 추안 침 트레일"
+      },
+      {
+        "quote": "왓 포와 꽃시장 타이밍이 완벽했고, 운전도 정말 안전해서 믿음이 갔습니다.",
+        "author": "Kenji T.",
+        "origin": "일본 도쿄",
+        "tour": "미슐랭 스트리트 푸드 & 구시가지 나이트 라이드"
+      },
+      {
+        "quote": "부모님과 함께한 여행이었는데 매 정거장 앞에서 전용 툭툭이 기다려주어 정말 편했습니다.",
+        "author": "Nadia R.",
+        "origin": "UAE 두바이",
+        "tour": "로얄 라따나코신 모닝 툭툭"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "이용 안내",
+    "title": "자주 묻는 질문",
+    "subtitle": "탑승 전 궁금한 점을 확인해 보세요.",
+    "items": [
+      {
+        "question": "툭툭 한 대에 몇 명까지 탈 수 있나요?",
+        "answer": "성인 최대 3명(또는 성인 2명 + 어린이 2명)까지 편안하게 탑승할 수 있습니다. 4인 이상 단체는 여러 대가 함께 이동합니다."
+      },
+      {
+        "question": "호텔 픽업이 포함되나요?",
+        "answer": "네, 방콕 중심부(수쿰빗, 실롬, 사톤, 시암, 리버사이드, 구시가지) 호텔은 무료 픽업이 제공됩니다."
+      },
+      {
+        "question": "푸드 투어에 음식 비용이 포함되나요?",
+        "answer": "네! 4~6곳의 시식 메뉴와 생수, 태국 전통 허브 음료가 모두 포함됩니다."
+      },
+      {
+        "question": "비가 오면 어떻게 되나요?",
+        "answer": "툭툭에 투명 방수 캐노피가 장착되어 있으며, 지붕이 있는 시장과 실내 노포 위주로 유연하게 조정합니다."
+      },
+      {
+        "question": "채식이나 알레르기 맞춤이 가능한가요?",
+        "answer": "탑승 전 WhatsApp으로 알려주시면 채식, 해산물 위주, 할랄 친화 등 식단에 맞춰 코스를 조율해 드립니다."
+      }
+    ]
+  },
+  "catalogue": {
+    "eyebrow": "큐레이션 카탈로그",
+    "title": "모든 방콕 툭툭 투어",
+    "subtitle": "원하는 투어 스타일이나 미식 테마로 필터링해 보세요.",
+    "allCategories": "전체 투어",
+    "resultsCount": "{count}개의 투어",
+    "emptyTitle": "일치하는 투어가 없습니다",
+    "emptyDescription": "전체 투어를 보려면 필터를 초기화해 주세요.",
+    "resetFilter": "전체 보기",
+    "perPerson": "1인 기준",
+    "privateRide": "프라이빗 툭툭",
+    "bookCta": "문의 / 예약",
+    "viewDetails": "상세 보기",
+    "detailPlaceholderTitle": "투어 미리보기",
+    "detailPlaceholderBody": "실시간 예약 캘린더는 Day 2에 오픈됩니다. 지금은 WhatsApp으로 즉시 예약하실 수 있습니다."
+  },
+  "footer": {
+    "description": "방콕의 사원, 야시장, 전통 노포를 잇는 프라이빗 큐레이션 툭툭 투어.",
+    "exploreTitle": "둘러보기",
+    "contactTitle": "연락처 및 운영시간",
+    "copyright": "© {year} BKK by TukTuk. All rights reserved.",
+    "languagesSupported": "지원 언어: EN · JA · KO · ZH · AR"
+  }
+}

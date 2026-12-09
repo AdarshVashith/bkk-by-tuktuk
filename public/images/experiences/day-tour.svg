@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <linearGradient id="daySky" x1="0" y1="0" x2="640" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" rx="24" fill="url(#daySky)"/>
+  <circle cx="510" cy="105" r="46" fill="#F59E0B"/>
+  <path d="M120 350V220L165 170L210 220V350H120Z" fill="#D97706"/>
+  <path d="M235 350V170L280 95L325 170V350H235Z" fill="#B45309"/>
+  <path d="M280 65L290 100H270L280 65Z" fill="#F59E0B"/>
+  <path d="M350 350V235L395 190L440 235V350H350Z" fill="#D97706"/>
+  <rect y="340" width="640" height="80" fill="#0F766E" fill-opacity="0.22"/>
+</svg>

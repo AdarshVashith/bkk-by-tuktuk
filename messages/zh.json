@@ -1,0 +1,187 @@
+{
+  "metadata": {
+    "title": "BKK by TukTuk — 曼谷私人定制嘟嘟车与美食之旅",
+    "description": "搭乘私人嘟嘟车畅游曼谷：皇室寺庙日游、唐人街霓虹夜游、Shell Shuan Shim 老字号与米其林街头美食。"
+  },
+  "nav": {
+    "home": "首页",
+    "experiences": "精选路线",
+    "dayTours": "日间游",
+    "nightTours": "夜间游",
+    "foodTours": "美食游",
+    "faq": "常见问题",
+    "whatsapp": "WhatsApp",
+    "bookNow": "立即预订",
+    "languageLabel": "选择语言",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单"
+  },
+  "hero": {
+    "eyebrow": "私人定制嘟嘟车体验",
+    "title": "从金碧辉煌的寺庙到霓虹街头锅气 — 感受原汁原味的曼谷",
+    "subtitle": "告别游客陷阱与拥堵烦恼。由经验丰富的本地向导驾驶私人嘟嘟车，带您深入老城区地标、Shell Shuan Shim 老字号与米其林推荐夜市。",
+    "primaryCta": "探索精选路线",
+    "secondaryCta": "WhatsApp 咨询",
+    "trustLine": "100% 包车出行 · 多语种向导 · 支持酒店接送",
+    "stat1Value": "4.9★",
+    "stat1Label": "游客评分",
+    "stat2Value": "8",
+    "stat2Label": "精选路线",
+    "stat3Value": "100%",
+    "stat3Label": "私人包车"
+  },
+  "categories": {
+    "eyebrow": "四大主题",
+    "title": "选择您的曼谷节奏",
+    "subtitle": "每条路线都根据曼谷的光影、寺庙开放时间与厨房出餐高峰精心编排。",
+    "exploreLink": "浏览分类",
+    "items": {
+      "day-tour": {
+        "name": "日间游",
+        "tagline": "趁午后酷热来临前，探访古刹、运河与老城风华。"
+      },
+      "night-tour": {
+        "name": "夜间游",
+        "tagline": "夜色中的璀璨佛塔、鲜花市场与耀华力霓虹夜景。"
+      },
+      "shell-shuan-shim": {
+        "name": "Shell Shuan Shim",
+        "tagline": "泰国传承六十余年的权威老字号美食认证。"
+      },
+      "michelin-food": {
+        "name": "米其林美食",
+        "tagline": "无需苦等两小时，直达必比登推介与米其林入选摊位。"
+      }
+    }
+  },
+  "featured": {
+    "eyebrow": "人气推荐",
+    "title": "招牌嘟嘟车路线",
+    "subtitle": "将经典地标、隐秘小巷与地道泰味融为一体的热门行程。",
+    "viewAll": "查看全部路线"
+  },
+  "spotlights": {
+    "day": {
+      "eyebrow": "上午与午后",
+      "title": "日间游：神圣曼谷与老城秘境",
+      "subtitle": "避开人潮游览卧佛寺与郑王庙，在百年老店品尝一杯冰爽泰式咖啡。",
+      "cta": "查看日间游"
+    },
+    "night": {
+      "eyebrow": "日落之后",
+      "title": "夜间游：耀华力霓虹与午夜花市",
+      "subtitle": "夜幕降临后，乘风穿梭于灯光璀璨的佛塔与鲜花市场，最后抵达河畔观景点。",
+      "cta": "查看夜间游"
+    },
+    "shell": {
+      "eyebrow": "传统美食",
+      "title": "Shell Shuan Shim：泰国信赖的街头美食印记",
+      "subtitle": "早在国际榜单之前，Shell Shuan Shim 便已认证泰国顶尖家族名店。",
+      "cta": "探索 Shell Shuan Shim"
+    },
+    "michelin": {
+      "eyebrow": "必比登与入选餐厅",
+      "title": "嘟嘟车米其林寻味之旅",
+      "subtitle": "从炭火炒粿条到米其林认证小馆，全程免踩雷。",
+      "cta": "探索米其林路线"
+    }
+  },
+  "whyUs": {
+    "eyebrow": "为何选择我们",
+    "title": "为好奇旅人打造，而非大巴团",
+    "subtitle": "像本地朋友带路一样，带您走进最喜爱的城市角落。",
+    "items": [
+      {
+        "title": "私人电动与经典嘟嘟车",
+        "description": "每笔订单独享专车，配备安全带、防雨篷与冰镇饮用水。"
+      },
+      {
+        "title": "严选老店合作通道",
+        "description": "与 Shell Shuan Shim 及米其林认证店家深度合作，用餐更顺畅。"
+      },
+      {
+        "title": "透明一口价",
+        "description": "绝不议价、不绕路购物店、无任何隐形消费。"
+      },
+      {
+        "title": "自由节奏与随时停靠",
+        "description": "遇到心仪的壁画或小巷市集，随时停车拍照。"
+      }
+    ]
+  },
+  "testimonials": {
+    "eyebrow": "旅人评价",
+    "title": "初次到访与资深吃货的一致好评",
+    "subtitle": "来自真实客人的曼谷夜游与美食反馈。",
+    "items": [
+      {
+        "quote": "整个泰国之旅最棒的一晚！坐着私人嘟嘟车穿梭唐人街，吃了三家自己绝对找不到的老字号。",
+        "author": "Hannah & Liam K.",
+        "origin": "澳大利亚·墨尔本",
+        "tour": "耀华力霓虹与 Shell Shuan Shim 美食线"
+      },
+      {
+        "quote": "向导把卧佛寺和花市的时间卡得刚刚好，驾驶非常平稳安全。",
+        "author": "Kenji T.",
+        "origin": "日本·东京",
+        "tour": "米其林街头美食与老城夜游"
+      },
+      {
+        "quote": "带父母出行最怕暴晒，每站门口都有专属嘟嘟车等候，轻松又惬意。",
+        "author": "Nadia R.",
+        "origin": "阿联酋·迪拜",
+        "tour": "皇家拉达那哥欣晨间嘟嘟车"
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "出行须知",
+    "title": "常见问题解答",
+    "subtitle": "上车前您需要了解的一切。",
+    "items": [
+      {
+        "question": "一辆嘟嘟车可以坐几个人？",
+        "answer": "每辆私人嘟嘟车可舒适乘坐最多 3 位成人（或 2 位成人加 2 位儿童）。多人团队将安排多辆车编队同行。"
+      },
+      {
+        "question": "包含酒店接送吗？",
+        "answer": "是的，曼谷市中心（素坤逸、是隆、沙吞、暹罗、河畔及老城区）酒店均提供免费接送。"
+      },
+      {
+        "question": "美食游包含餐费吗？",
+        "answer": "包含！Shell Shuan Shim 与米其林美食游均含 4–6 站精选试吃、瓶装水及泰式草本饮品。"
+      },
+      {
+        "question": "下雨天怎么办？",
+        "answer": "车辆配有透明卷帘防雨篷，若遇阵雨我们会灵活调整至有顶棚的市集和室内老店。"
+      },
+      {
+        "question": "可以照顾特殊饮食需求吗？",
+        "answer": "如您有素食、清真友好或过敏需求，请提前通过 WhatsApp 告知，我们将为您定制站点。"
+      }
+    ]
+  },
+  "catalogue": {
+    "eyebrow": "精选目录",
+    "title": "曼谷嘟嘟车全部路线",
+    "subtitle": "按出行时段或美食主题筛选，随时通过 WhatsApp 预订。",
+    "allCategories": "全部路线",
+    "resultsCount": "共 {count} 条精选路线",
+    "emptyTitle": "暂无匹配路线",
+    "emptyDescription": "请点击“全部路线”查看完整清单。",
+    "resetFilter": "显示全部",
+    "perPerson": "每位",
+    "privateRide": "私人包车",
+    "bookCta": "咨询 / 预订",
+    "viewDetails": "查看详情",
+    "detailPlaceholderTitle": "路线预览",
+    "detailPlaceholderBody": "完整在线日历与即时预订功能将在 Day 2 上线，现可通过 WhatsApp 立即锁定行程。"
+  },
+  "footer": {
+    "description": "带您搭乘私人嘟嘟车，探索曼谷寺庙、夜市与老字号街头厨房。",
+    "exploreTitle": "探索",
+    "contactTitle": "联系与营业时间",
+    "copyright": "© {year} BKK by TukTuk. 保留所有权利。",
+    "languagesSupported": "支持语言: EN · JA · KO · ZH · AR"
+  }
+}
