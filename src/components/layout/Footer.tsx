@@ -26,11 +26,11 @@ export async function Footer() {
         </svg>
       </div>
 
-      {/* Editorial Content Row (Arcus-matched spacing & typography) */}
-      <Container className="relative z-10 pb-4 pt-16 md:pb-6 md:pt-20">
-        <div className="grid gap-12 md:grid-cols-12">
+      {/* Editorial Content Row (compact so full footer fits without scrolling) */}
+      <Container className="relative z-10 pb-2 pt-10 md:pb-3 md:pt-12">
+        <div className="grid gap-8 md:grid-cols-12">
           {/* Left Column: Minimalist Framed Brand Box + 2-Line Copyright */}
-          <div className="flex flex-col justify-between gap-12 md:col-span-6">
+          <div className="flex flex-col justify-between gap-8 md:col-span-6">
             <Link
               href="/"
               className="w-fit border border-stone-300 bg-[#f5f4f0] px-5 py-2.5 transition-colors hover:border-stone-500"
@@ -92,10 +92,17 @@ export async function Footer() {
         </div>
       </Container>
 
-      {/* Centered Monochrome Bangkok Architectural Sketch (70% width, ~40% footer height) */}
-      <div className="relative w-full overflow-hidden pt-2">
-        <div className="relative mx-auto w-[92%] overflow-hidden md:w-[70%]">
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-12 bg-gradient-to-b from-[#f5f4f0] to-transparent" />
+      {/* Centered Monochrome Bangkok Sketch with feathered edges & ~10% reduced height */}
+      <div className="relative w-full overflow-hidden">
+        <div
+          className="relative mx-auto w-[90%] overflow-hidden md:w-[62%]"
+          style={{
+            maskImage:
+              "radial-gradient(ellipse 92% 92% at 50% 62%, black 58%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 92% 92% at 50% 62%, black 58%, transparent 100%)",
+          }}
+        >
           <Image
             src="/images/bangkok/footer-skyline-sketch.jpg"
             alt="Architectural sketch of Bangkok skyline including Grand Palace, Wat Arun, and a TukTuk"
@@ -103,7 +110,7 @@ export async function Footer() {
             height={756}
             unoptimized
             quality={95}
-            className="-mt-[26%] block h-auto w-full mix-blend-multiply"
+            className="-mt-[27%] block h-auto w-full mix-blend-multiply"
           />
         </div>
       </div>
