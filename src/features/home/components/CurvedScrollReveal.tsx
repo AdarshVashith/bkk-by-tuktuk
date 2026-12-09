@@ -10,7 +10,7 @@ interface CurvedScrollRevealProps {
 
 export function CurvedScrollReveal({
   children,
-  bgColor = "#b9ddf2",
+  bgColor = "#fbf8f1",
 }: CurvedScrollRevealProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -81,23 +81,23 @@ export function CurvedScrollReveal({
       }
       className="relative z-40 -mt-10 pb-16 pt-12 text-slate-900 md:-mt-16 md:pb-24 md:pt-16"
     >
-      {/* Curved Top Arch: blooms & rises smoothly only as the user scrolls */}
+      {/* Seamless Curved Top Arch: blooms smoothly as you scroll */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-14 h-16 w-full origin-bottom overflow-hidden will-change-[transform,opacity] md:-top-24 md:h-28"
+        className="pointer-events-none absolute inset-x-0 -top-[76px] h-20 w-full origin-bottom overflow-hidden will-change-[transform,opacity] md:-top-[108px] md:h-28"
         style={{
           opacity: "var(--curve-progress)",
           transform:
-            "translate3d(0, calc((1 - var(--curve-progress)) * 24px), 0) scaleY(calc(0.15 + var(--curve-progress) * 0.85))",
+            "translate3d(0, calc((1 - var(--curve-progress)) * 20px), 0) scaleY(calc(0.2 + var(--curve-progress) * 0.8))",
         }}
       >
         <svg
           viewBox="0 0 1440 120"
           preserveAspectRatio="none"
-          className="h-full w-full"
+          className="block h-full w-full"
           style={{ fill: bgColor }}
         >
-          <path d="M0,120 C360,12 1080,12 1440,120 L1440,120 L0,120 Z" />
+          <path d="M0,118 Q720,-8 1440,118 L1440,122 L0,122 Z" />
         </svg>
       </div>
 

@@ -11,7 +11,7 @@ export async function WhyChooseUs() {
   const items = t.raw("items") as Array<{ title: string; description: string }>;
 
   return (
-    <CurvedScrollReveal bgColor="#b9ddf2">
+    <CurvedScrollReveal bgColor="#fbf8f1">
       <Container>
         <div className="flex flex-col gap-10">
           <div className="flex flex-col items-center gap-3 text-center">
@@ -34,7 +34,7 @@ export async function WhyChooseUs() {
                 elevation="low"
               >
                 <div className="flex h-full flex-col gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-sky-700">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100/80 text-[#9a3412]">
                     <Icon
                       icon={WHY_ICONS[idx % WHY_ICONS.length]}
                       size="md"
