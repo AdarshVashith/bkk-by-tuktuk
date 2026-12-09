@@ -92,17 +92,17 @@ export async function Footer() {
         </div>
       </Container>
 
-      {/* Centered Monochrome Bangkok Architectural Sketch (no zoom-in) */}
+      {/* Centered Monochrome Bangkok Architectural Sketch (70% width, ~40% footer height) */}
       <div className="relative w-full overflow-hidden">
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-12 bg-gradient-to-b from-[#f5f4f0] to-transparent" />
-        <div className="relative mx-auto h-40 w-full max-w-5xl sm:h-48 md:h-60">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-10 bg-gradient-to-b from-[#f5f4f0] to-transparent" />
+        <div className="relative mx-auto h-[160px] w-[70%] sm:h-[190px] md:h-[220px]">
           <Image
             src="/images/bangkok/footer-skyline-sketch.jpg"
             alt="Architectural sketch of Bangkok skyline including Grand Palace, Wat Arun, and a TukTuk"
             fill
             unoptimized
             quality={95}
-            sizes="(max-width: 1024px) 100vw, 1024px"
+            sizes="70vw"
             className="object-contain object-bottom mix-blend-multiply"
           />
         </div>
