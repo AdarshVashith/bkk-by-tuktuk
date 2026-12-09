@@ -61,13 +61,7 @@ export function HeroStage({ title, subtitle, primaryCta }: HeroStageProps) {
       {/* Sticky 100svh viewport frame for 120fps GPU-composited scrubbing */}
       <div className="sticky top-0 flex h-[100svh] flex-col justify-end overflow-hidden bg-[#0b67b8]">
         {/* Full-width widescreen Bangkok editorial poster banner */}
-        <div
-          className="pointer-events-none absolute inset-0 will-change-transform"
-          style={{
-            transform:
-              "translate3d(0, calc(var(--hero-progress) * -10px), 0)",
-          }}
-        >
+        <div className="pointer-events-none absolute inset-0">
           <Image
             src="/images/hero/bangkok-poster-banner.jpg"
             alt="BANGKOK — Wat Phra Kaew Yaksha guardian, Grand Palace roof, and TukTuk"

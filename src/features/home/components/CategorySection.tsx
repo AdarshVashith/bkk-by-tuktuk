@@ -9,7 +9,7 @@ export async function CategorySection() {
   const t = await getTranslations("categories");
 
   return (
-    <section className="relative rounded-t-[36px] bg-[#a9c6d2] py-14 text-stone-900 md:rounded-t-[48px] md:py-20">
+    <section className="relative bg-[#a9c6d2] py-14 text-stone-900 md:py-20">
       <Container>
         <div className="flex flex-col gap-12">
           <div className="flex flex-col items-center gap-2 text-center">
