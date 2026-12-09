@@ -67,8 +67,8 @@ export function AnimatedServiceCards({ items }: AnimatedServiceCardsProps) {
               : "translate-y-10 scale-[0.96] opacity-0"
           }`}
         >
-          {/* Top Scalloped Arch Image Frame: pulls smoothly out of the envelope on hover */}
-          <div className="relative z-0 mx-auto -mb-10 aspect-[5/4] w-[88%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:-translate-y-5">
+          {/* Top Scalloped Arch Image Frame: tucked deeply inside envelope so zero gap shows */}
+          <div className="relative z-0 mx-auto -mb-16 aspect-square w-[92%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:-translate-y-4">
             <div
               className="relative h-full w-full overflow-hidden shadow-md transition-shadow duration-500 group-hover:shadow-xl"
               style={{
@@ -82,8 +82,12 @@ export function AnimatedServiceCards({ items }: AnimatedServiceCardsProps) {
                 fill
                 unoptimized
                 quality={95}
-                className="object-cover"
-                sizes="(max-width: 768px) 80vw, 22vw"
+                className={
+                  item.id === "day-tour" || item.id === "night-tour"
+                    ? "object-cover object-[50%_20%]"
+                    : "object-cover object-center"
+                }
+                sizes="(max-width: 768px) 85vw, 24vw"
               />
             </div>
           </div>
@@ -94,9 +98,9 @@ export function AnimatedServiceCards({ items }: AnimatedServiceCardsProps) {
               style={{
                 backgroundColor: item.color,
                 clipPath:
-                  "polygon(0 0, 50% 42px, 100% 0, 100% 100%, 0 100%)",
+                  "polygon(0 0, 50% 36px, 100% 0, 100% 100%, 0 100%)",
               }}
-              className="relative flex flex-1 flex-col justify-between overflow-hidden rounded-b-xl border-x-2 border-b-2 border-dashed border-[#f9ebd2]/65 px-5 pb-6 pt-14 text-center text-white shadow-lg transition-shadow duration-500 group-hover:shadow-2xl"
+              className="relative flex flex-1 flex-col justify-between overflow-hidden rounded-b-xl border-x-2 border-b-2 border-dashed border-[#f9ebd2]/65 px-5 pb-6 pt-12 text-center text-white shadow-lg transition-shadow duration-500 group-hover:shadow-2xl"
             >
               {/* Subtle Mandala Seal Watermark behind Title */}
               <div
