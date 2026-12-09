@@ -145,7 +145,7 @@ export async function Footer() {
       {/* Centered Monochrome Bangkok Sketch with feathered edges & ~10% reduced height */}
       <div className="relative w-full overflow-hidden">
         <div
-          className="relative mx-auto w-[90%] overflow-hidden md:w-[62%]"
+          className="relative mx-auto w-[96%] overflow-hidden md:w-[72%]"
           style={{
             maskImage:
               "radial-gradient(ellipse 92% 92% at 50% 62%, black 58%, transparent 100%)",
