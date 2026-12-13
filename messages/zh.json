@@ -9,18 +9,18 @@
     "dayTours": "日间游",
     "nightTours": "夜间游",
     "foodTours": "美食游",
-    "faq": "常见问题",
+    "faq": "关于我们",
     "whatsapp": "WhatsApp",
-    "bookNow": "立即预订",
+    "bookNow": "查询可订日期",
     "languageLabel": "选择语言",
     "openMenu": "打开菜单",
     "closeMenu": "关闭菜单"
   },
   "hero": {
     "eyebrow": "私人定制嘟嘟车体验",
-    "title": "体验曼谷，从搭乘嘟嘟车开始。",
-    "subtitle": "通过精选定制的嘟嘟车体验，探索曼谷的风景、文化与美食瑰宝。",
-    "primaryCta": "探索精选路线",
+    "title": "三个轮子，万千故事。",
+    "subtitle": "品尝、乘坐、探索曼谷。通过精选定制的嘟嘟车体验，探索曼谷的风景、文化与美食瑰宝。",
+    "primaryCta": "预订嘟嘟车体验",
     "secondaryCta": "WhatsApp 咨询",
     "trustLine": "100% 包车出行 · 多语种向导 · 支持酒店接送",
     "stat1Value": "4.9★",
@@ -162,9 +162,9 @@
     ]
   },
   "catalogue": {
-    "eyebrow": "精选目录",
-    "title": "曼谷嘟嘟车全部路线",
-    "subtitle": "按出行时段或美食主题筛选，随时通过 WhatsApp 预订。",
+    "eyebrow": "探索体验",
+    "title": "选择您的嘟嘟车体验",
+    "subtitle": "曼谷私人观光、文化与美食之旅，提供上门接送。",
     "allCategories": "全部路线",
     "resultsCount": "共 {count} 条精选路线",
     "emptyTitle": "暂无匹配路线",
@@ -182,6 +182,6 @@
     "exploreTitle": "探索",
     "contactTitle": "联系与营业时间",
     "copyright": "© {year} BKK by TukTuk. 保留所有权利。",
-    "languagesSupported": "支持语言: EN · JA · KO · ZH · AR"
+    "languagesSupported": "English · 简体中文"
   }
 }

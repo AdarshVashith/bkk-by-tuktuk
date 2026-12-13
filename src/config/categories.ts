@@ -7,7 +7,7 @@ export type ExperienceCategoryId =
 
 export interface CategoryMeta {
   id: Exclude<ExperienceCategoryId, "all">;
-  badgeVariant: "orange" | "purple" | "teal" | "yellow";
+  badgeVariant: "orange" | "blue";
   image: string;
   anchor: string;
 }
@@ -21,19 +21,19 @@ export const experienceCategories: CategoryMeta[] = [
   },
   {
     id: "night-tour",
-    badgeVariant: "purple",
+    badgeVariant: "blue",
     image: "/images/experiences/night-tour.jpg",
     anchor: "#night-tours",
   },
   {
     id: "shell-shuan-shim",
-    badgeVariant: "teal",
+    badgeVariant: "orange",
     image: "/images/food/shell-shuan-shim.jpg",
     anchor: "#food-tours",
   },
   {
     id: "michelin-food",
-    badgeVariant: "yellow",
+    badgeVariant: "blue",
     image: "/images/food/michelin-food.jpg",
     anchor: "#michelin-tours",
   },

@@ -1,17 +1,24 @@
 import Image from "next/image";
+import { BrandLogo } from "@/components/shared/BrandLogo";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/shared/Container";
 import { primaryNavItems } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 
-export async function Footer() {
+export async function Footer({
+  logo,
+  skyline,
+}: {
+  logo: string;
+  skyline: string;
+}) {
   const tFooter = await getTranslations("footer");
   const tNav = await getTranslations("nav");
   const year = 2026;
 
   return (
-    <footer className="relative bg-[#f5f4f0] text-stone-800">
+    <footer className="relative bg-[#eef5fc] text-stone-800">
       {/* Top Bangkok Skyline & TukTuk Silhouette Cutout rising over FAQ */}
       <div
         aria-hidden="true"
@@ -20,7 +27,7 @@ export async function Footer() {
         <svg
           viewBox="0 0 1440 140"
           preserveAspectRatio="none"
-          className="block h-full w-full fill-[#f5f4f0]"
+          className="block h-full w-full fill-[#eef5fc]"
         >
           {/* Base rolling riverfront horizon */}
           <path d="M0,140 L0,104 C160,92 310,98 470,102 C640,106 820,90 1010,96 C1190,102 1320,92 1440,98 L1440,140 Z" />
@@ -28,7 +35,12 @@ export async function Footer() {
           {/* Left: Grand Palace multi-tiered Thai roofs with chofah finials */}
           <path d="M72,102 L72,82 L94,68 L116,82 L116,102 Z" />
           <path d="M126,102 L126,74 L144,58 L158,42 L162,22 L166,42 L180,58 L198,74 L198,102 Z" />
-          <path d="M144,58 L138,50 M180,58 L186,50" stroke="#f5f4f0" strokeWidth="3" strokeLinecap="round" />
+          <path
+            d="M144,58 L138,50 M180,58 L186,50"
+            stroke="#eef5fc"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
           <path d="M206,102 L206,78 L226,64 L246,78 L246,102 Z" />
           {/* Golden Chedi silhouette */}
           <path d="M264,102 L268,74 L274,52 L278,24 L282,52 L288,74 L292,102 Z" />
@@ -52,10 +64,13 @@ export async function Footer() {
           <path d="M812,34 L862,34 L860,42 L814,42 Z" />
 
           {/* Asiatique Riverside Ferris Wheel */}
-          <g transform="translate(935 56)" stroke="#f5f4f0" fill="none">
+          <g transform="translate(935 56)" stroke="#eef5fc" fill="none">
             <circle cx="0" cy="0" r="24" strokeWidth="3.5" />
-            <circle cx="0" cy="0" r="6" fill="#f5f4f0" />
-            <path d="M-16,18 L0,0 L16,18 M-24,0 L24,0 M0,-24 L0,24 M-17,-17 L17,17 M17,-17 L-17,17" strokeWidth="1.8" />
+            <circle cx="0" cy="0" r="6" fill="#eef5fc" />
+            <path
+              d="M-16,18 L0,0 L16,18 M-24,0 L24,0 M0,-24 L0,24 M-17,-17 L17,17 M17,-17 L-17,17"
+              strokeWidth="1.8"
+            />
             <path d="M-12,44 L0,0 L12,44" strokeWidth="3.5" />
           </g>
 
@@ -66,8 +81,18 @@ export async function Footer() {
 
           {/* Far Right: Rama VIII Cable-Stayed Bridge & Palm Trees */}
           <path d="M1196,100 L1200,26 L1205,26 L1209,100 Z" />
-          <path d="M1140,96 L1202,30 L1264,96" stroke="#f5f4f0" strokeWidth="2" fill="none" />
-          <path d="M1158,96 L1202,42 L1246,96" stroke="#f5f4f0" strokeWidth="1.5" fill="none" />
+          <path
+            d="M1140,96 L1202,30 L1264,96"
+            stroke="#eef5fc"
+            strokeWidth="2"
+            fill="none"
+          />
+          <path
+            d="M1158,96 L1202,42 L1246,96"
+            stroke="#eef5fc"
+            strokeWidth="1.5"
+            fill="none"
+          />
           <g transform="translate(1310 66)">
             <rect x="-2" y="8" width="4" height="28" />
             <path d="M0,10 C-14,4 -22,12 -24,18 C-16,14 -8,14 0,12 C8,14 16,14 24,18 C22,12 14,4 0,10 Z" />
@@ -83,14 +108,13 @@ export async function Footer() {
           <div className="flex flex-col justify-between gap-10 md:col-span-6">
             <Link
               href="/"
-              className="w-fit border border-stone-300 bg-[#f5f4f0] px-5 py-2.5 transition-colors hover:border-stone-500"
+              aria-label={siteConfig.name}
+              className="w-fit rounded-xl py-2.5 transition-opacity hover:opacity-80"
             >
-              <span className="font-serif text-sm font-semibold tracking-widest uppercase text-stone-900">
-                {siteConfig.name}
-              </span>
+              <BrandLogo large src={logo} />
             </Link>
 
-            <div className="flex flex-col gap-0.5 text-xs leading-relaxed text-stone-500">
+            <div className="flex flex-col gap-0.5 text-sm leading-relaxed text-stone-600">
               <p>{tFooter("copyright", { year })}</p>
               <p>{tFooter("languagesSupported")}</p>
             </div>
@@ -98,34 +122,42 @@ export async function Footer() {
 
           {/* Right Column 1: Explore */}
           <div className="flex flex-col gap-3 md:col-span-3">
-            <p className="text-sm font-normal text-stone-400">
+            <p className="text-base font-semibold text-[#004c9e]">
               {tFooter("exploreTitle")}
             </p>
-            <ul className="flex flex-col gap-1">
+            <ul className="flex flex-col gap-2">
               {primaryNavItems.map((item) => (
                 <li key={item.key}>
                   <Link
                     href={item.href}
-                    className="-ms-3 inline-block rounded-full px-3 py-1 text-sm font-normal text-stone-700 transition-colors hover:bg-[#fdecd7] hover:text-[#9a3412]"
+                    className="text-sm font-normal text-stone-700 transition-colors hover:text-[#004c9e]"
                   >
                     {tNav(item.key)}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/shell-shuan-shim"
+                  className="text-sm font-semibold text-[#004c9e] hover:underline"
+                >
+                  Shell Shuan Shim food guide
+                </Link>
+              </li>
             </ul>
           </div>
 
           {/* Right Column 2: Contact */}
           <div className="flex flex-col gap-3 md:col-span-3">
-            <p className="text-sm font-normal text-stone-400">
+            <p className="text-base font-semibold text-[#004c9e]">
               {tFooter("contactTitle")}
             </p>
-            <div className="flex flex-col gap-1.5 text-sm font-normal text-stone-700">
+            <div className="flex flex-col gap-2 text-sm font-normal text-stone-700">
               <p>{siteConfig.location}</p>
               <p>{siteConfig.operatingHours}</p>
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="-ms-3 w-fit rounded-full px-3 py-1 transition-colors hover:bg-[#fdecd7] hover:text-[#9a3412]"
+                className="w-fit transition-colors hover:text-[#004c9e]"
               >
                 {siteConfig.email}
               </a>
@@ -133,7 +165,7 @@ export async function Footer() {
                 href={siteConfig.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="-ms-3 w-fit rounded-full px-3 py-1 transition-colors hover:bg-[#fdecd7] hover:text-[#9a3412]"
+                className="w-fit transition-colors hover:text-[#004c9e]"
               >
                 WhatsApp: {siteConfig.phone}
               </a>
@@ -156,8 +188,8 @@ export async function Footer() {
           }}
         >
           <Image
-            src="/images/bangkok/footer-skyline-sketch.jpg"
-            alt="Architectural sketch of Bangkok skyline including Grand Palace, Wat Arun, and a TukTuk"
+            src={skyline}
+            alt=""
             width={1344}
             height={756}
             unoptimized

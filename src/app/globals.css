@@ -8,36 +8,103 @@
 @import "@astryxdesign/core/tailwind-theme.css";
 @import "tailwindcss/utilities.css" layer(utilities);
 
-@layer astryx-theme {
-  :root,
-  [data-astryx-theme="neutral"] {
-    /* BKK by TukTuk Editorial Travel Palette */
-    --bkk-cream: #fbf8f1;
-    --bkk-river-teal: #a9c6d2;
-    --bkk-terracotta: #9a3412;
-    --bkk-gold: #eab308;
-    --bkk-ink: #1c1917;
+/* App-owned brand tokens intentionally override the imported Astryx theme. */
+:root,
+[data-astryx-theme="neutral"] {
+  /* Shared Astryx and Tailwind reading sizes. */
+  --font-size-xs: 0.875rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --text-body-leading: 1.55;
+  --text-large-leading: 1.55;
+  --color-text-secondary: #475569;
+  --bkk-orange: #ff8600;
+  --bkk-blue: #004c9e;
+  --bkk-ink: #112c4a;
+  --font-family-heading:
+    "Bricolage Grotesque Variable", "Figtree", system-ui, sans-serif;
+  --font-family-body: "Figtree", system-ui, sans-serif;
+  --color-accent: var(--bkk-orange);
+  --color-accent-muted: #fff0df;
+  --color-on-accent: var(--bkk-ink);
+  --color-text-accent: var(--bkk-blue);
+  --color-icon-accent: var(--bkk-blue);
+  --color-background-body: #ffffff;
+  --color-background-muted: #eef5fc;
+  --color-text-primary: var(--bkk-ink);
+  --color-background-orange: #fff0df;
+  --color-text-orange: #7a3900;
+  --color-background-blue: #e3effb;
+  --color-text-blue: var(--bkk-blue);
+}
 
-    /* Astryx Typography & Color Token Overrides */
-    --font-family-heading: Georgia, "Palatino Linotype", "Book Antiqua", serif;
-    --font-family-body: "Figtree", system-ui, -apple-system, sans-serif;
-
-    --color-accent: #9a3412;
-    --color-accent-muted: #ffedd5;
-    --color-icon-accent: #9a3412;
-    --color-background-body: #fbf8f1;
-    --color-text-primary: #1c1917;
-  }
-
-  [data-theme="dark"] [data-astryx-theme="neutral"],
-  [data-astryx-theme="neutral"][data-theme="dark"] {
-    --color-accent: #f59e0b;
-    --color-accent-muted: rgba(245, 158, 11, 0.16);
-    --color-icon-accent: #fbbf24;
-    --color-background-body: #0c1220;
-  }
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+[role="heading"],
+.brand-wordmark {
+  font-family: var(--font-family-heading) !important;
+  font-optical-sizing: auto;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--bkk-blue);
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+.booking-input {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid #d6d3d1;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #292524;
+  font-size: 1rem;
+}
+.booking-input:focus-visible {
+  outline: 3px solid #004c9e;
+  outline-offset: 2px;
+}
+.booking-input:disabled {
+  background: #f5f5f4;
+}
+#book {
+  scroll-margin-top: 6rem;
+}
+
+.razorpay-container {
+  z-index: 2147483647 !important;
+  pointer-events: auto !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    #about {
+      view-timeline-name: --about;
+    }
+
+    #about :is(.about-edge, .about-copy) {
+      animation: about-rise linear both;
+      animation-timeline: --about;
+      animation-range: entry 0% entry 60%;
+    }
+
+    @keyframes about-rise {
+      from { translate: 0 5rem; }
+      to { translate: 0 0; }
+    }
+  }
 }

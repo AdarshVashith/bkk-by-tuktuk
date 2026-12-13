@@ -22,7 +22,7 @@ export function MobileNavigation() {
   };
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <Button
         label={t("openMenu")}
         variant="ghost"
@@ -51,7 +51,7 @@ export function MobileNavigation() {
                   key={item.key}
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className="rounded-full px-3.5 py-2.5 text-base font-medium text-stone-700 transition-colors hover:bg-[#fdecd7] hover:text-[#9a3412]"
+                  className="rounded-full px-3.5 py-2.5 text-[18px] font-semibold text-[#004c9e] transition-colors hover:bg-[#fff0df] hover:text-[#004c9e]"
                 >
                   {t(item.key)}
                 </Link>
@@ -62,7 +62,7 @@ export function MobileNavigation() {
               label={t("languageLabel")}
               value={locale}
               onChange={handleLocaleChange}
-              options={LOCALE_OPTIONS.map((opt) => ({
+              options={LOCALE_OPTIONS.filter(opt=>opt.code==="en"||opt.code==="zh").map((opt) => ({
                 value: opt.code,
                 label: opt.nativeLabel,
                 description: opt.label,

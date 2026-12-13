@@ -9,18 +9,18 @@
     "dayTours": "Day Tours",
     "nightTours": "Night Tours",
     "foodTours": "Food Tours",
-    "faq": "FAQ",
+    "faq": "About BKK by TukTuk",
     "whatsapp": "WhatsApp",
-    "bookNow": "Book Now",
+    "bookNow": "Check Availability",
     "languageLabel": "Select language",
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu"
   },
   "hero": {
     "eyebrow": "Private Curated TukTuk Experiences",
-    "title": "Experience Bangkok. The TukTuk Way.",
-    "subtitle": "Discover Bangkok's sights, culture and culinary treasures through curated TukTuk experiences.",
-    "primaryCta": "Explore Experiences",
+    "title": "Three Wheels. A Thousand Stories.",
+    "subtitle": "Taste, Ride & Discover Bangkok. Discover Bangkok's sights, culture and culinary treasures through curated TukTuk experiences.",
+    "primaryCta": "Book Your TukTuk Experience",
     "secondaryCta": "Chat on WhatsApp",
     "trustLine": "100% Private Rides · English & Multilingual Guides · Hotel Pickup Available",
     "stat1Value": "4.9★",
@@ -162,9 +162,9 @@
     ]
   },
   "catalogue": {
-    "eyebrow": "Curated Catalogue",
-    "title": "All Bangkok TukTuk Experiences",
-    "subtitle": "Filter by tour style or culinary focus. Every experience is private, vetted, and ready to book via WhatsApp.",
+    "eyebrow": "EXPLORE EXPERIENCES",
+    "title": "Choose Your TukTuk Experience",
+    "subtitle": "Explore Bangkok through curated sightseeing, culture and culinary experiences — private, with door pickup.",
     "allCategories": "All Experiences",
     "resultsCount": "{count} experiences available",
     "emptyTitle": "No experiences match this filter",
@@ -182,6 +182,6 @@
     "exploreTitle": "Explore",
     "contactTitle": "Contact & Hours",
     "copyright": "© {year} BKK by TukTuk. All rights reserved.",
-    "languagesSupported": "Available in EN · JA · KO · ZH · AR"
+    "languagesSupported": "English · 简体中文"
   }
 }
