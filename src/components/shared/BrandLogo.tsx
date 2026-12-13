@@ -8,7 +8,7 @@ export function BrandLogo({
 }) {
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-2.5 ${large ? "gap-4" : ""}`}
+      className={`inline-flex shrink-0 items-center ${large ? "gap-3" : "gap-2"}`}
     >
       <Image
         src={src}
@@ -16,18 +16,16 @@ export function BrandLogo({
         alt=""
         width={large ? 100 : 58}
         height={large ? 72 : 42}
-        className="object-contain shrink-0"
+        className={large ? "h-auto w-16 shrink-0 sm:w-[100px]" : "h-auto w-12 shrink-0 sm:w-[58px]"}
         priority={!large}
       />
       <span
-        className={`brand-wordmark flex flex-col leading-none ${large ? "text-3xl" : "text-xl"}`}
+        className={`brand-wordmark whitespace-nowrap leading-none tracking-tight ${large ? "text-2xl sm:text-3xl" : "text-lg sm:text-2xl xl:text-xl 2xl:text-2xl"}`}
       >
         <span className="font-bold text-[#ff8600]">
           BKK <span className="font-normal">by</span>
-        </span>
-        <span
-          className={`font-bold tracking-tight text-[#004c9e] ${large ? "text-4xl" : "text-2xl"}`}
-        >
+        </span>{" "}
+        <span className="font-bold text-[#004c9e]">
           TukTuk
         </span>
       </span>
