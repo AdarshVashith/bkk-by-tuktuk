@@ -12,7 +12,7 @@ export function FAQSection() {
   return (
     <section
       id="faq"
-      className="scroll-mt-24 bg-gradient-to-t from-[#edd9b4] via-[#f9ebd2]/60 to-[#fbf8f1] pb-24 pt-14 md:pb-32 md:pt-20"
+      className="scroll-mt-24 bg-gradient-to-t from-[#ffdfb8] via-[#fff0df]/60 to-[#ffffff] pb-24 pt-14 md:pb-32 md:pt-20"
     >
       <Container size="narrow">
         <div className="flex flex-col gap-10">
@@ -31,12 +31,12 @@ export function FAQSection() {
                   key={item.question}
                   value={`faq-${index}`}
                   trigger={
-                    <Text weight="semibold" size="base">
+                    <Text weight="semibold" size="lg" className="text-[#004c9e]! leading-snug! md:text-xl!">
                       {item.question}
                     </Text>
                   }
                 >
-                  <Text as="p" size="sm" color="secondary">
+                  <Text as="p" display="block" size="base" className="leading-relaxed!">
                     {item.answer}
                   </Text>
                 </Collapsible>

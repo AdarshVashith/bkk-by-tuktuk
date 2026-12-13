@@ -1,18 +1,46 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Heading, Icon, Text } from "@/components/astryx";
 import { CTAButton } from "@/components/shared/CTAButton";
 import { Container } from "@/components/shared/Container";
 
 interface HeroStageProps {
+  images: string[];
   title: string;
   subtitle: string;
   primaryCta: string;
 }
 
-export function HeroStage({ title, subtitle, primaryCta }: HeroStageProps) {
+export function HeroStage({
+  images,
+  title,
+  subtitle,
+  primaryCta,
+}: HeroStageProps) {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const slide = index % images.length;
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduced(preference.matches);
+    sync();
+    preference.addEventListener("change", sync);
+    return () => preference.removeEventListener("change", sync);
+  }, []);
+  useEffect(() => {
+    if (images.length < 2 || paused || reduced) return;
+    const timer = window.setInterval(() => {
+      if (!document.hidden) setIndex((i) => (i + 1) % images.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, [images.length, paused, reduced]);
+  function move(offset: number) {
+    setPaused(true);
+    setIndex((slide + images.length + offset) % images.length);
+  }
   const stageRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -66,29 +94,67 @@ export function HeroStage({ title, subtitle, primaryCta }: HeroStageProps) {
     <section
       ref={stageRef}
       style={{ "--hero-progress": 0 } as React.CSSProperties}
-      className="relative h-[140svh] bg-[#0b67b8]"
+      className="relative h-[140svh] bg-[#004c9e]"
     >
       {/* Sticky 100svh viewport frame for 120fps GPU-composited scrubbing */}
-      <div className="sticky top-0 flex h-[100svh] flex-col justify-end overflow-hidden bg-[#0b67b8]">
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-end overflow-hidden bg-[#004c9e]">
         {/* Full-width widescreen Bangkok editorial poster banner */}
         <div className="pointer-events-none absolute inset-0">
-          <Image
-            src="/images/hero/bangkok-poster-banner.jpg"
-            alt="BANGKOK — Wat Phra Kaew Yaksha guardian, Grand Palace roof, and TukTuk"
-            fill
-            priority
-            unoptimized
-            quality={100}
-            sizes="100vw"
-            className="object-cover object-center"
-          />
+          {images.map((src, i) => (
+            <Image
+              key={src}
+              src={src}
+              alt=""
+              fill
+              priority={i === 0}
+              unoptimized
+              sizes="100vw"
+              className={`object-cover object-center transition-opacity duration-1000 motion-reduce:transition-none ${i === slide ? "opacity-100" : "opacity-0"}`}
+            />
+          ))}
           {/* Deep cobalt-navy scrim fades in smoothly as user scrolls */}
           <div
-            className="absolute inset-x-0 bottom-0 h-[66%] bg-gradient-to-t from-[#06284a]/95 via-[#073663]/70 to-transparent will-change-[opacity]"
+            className="absolute inset-x-0 bottom-0 h-[66%] bg-gradient-to-t from-[#002c5c]/95 via-[#004c9e]/70 to-transparent will-change-[opacity]"
             style={{ opacity: "var(--hero-progress)" }}
           />
         </div>
 
+        {images.length > 1 && (
+          <div
+            role="group"
+            aria-label="Hero carousel"
+            className="absolute top-24 right-4 z-20 flex items-center rounded-full bg-black/60 px-1 text-white shadow-md md:right-10 md:top-28 [&_button]:size-11 [&_button]:cursor-pointer [&_button]:rounded-full [&_button:hover]:bg-white/20"
+          >
+            <button
+              aria-label="Previous banner"
+              className="text-2xl"
+              onClick={() => move(-1)}
+            >
+              ‹
+            </button>
+            <span
+              aria-live={paused || reduced ? "polite" : "off"}
+              className="px-1 text-sm font-semibold tabular-nums"
+            >
+              {slide + 1} / {images.length}
+            </span>
+            <button
+              aria-label="Next banner"
+              className="text-2xl"
+              onClick={() => move(1)}
+            >
+              ›
+            </button>
+            {!reduced && (
+              <button
+                aria-label={paused ? "Play banners" : "Pause banners"}
+                onClick={() => setPaused(!paused)}
+              >
+                {paused ? "▶" : "Ⅱ"}
+              </button>
+            )}
+          </div>
+        )}
         {/* Subtle scroll cue visible only before scrolling */}
         <div
           className="pointer-events-none absolute inset-x-0 bottom-20 z-20 flex justify-center will-change-[opacity] md:bottom-24"
@@ -115,7 +181,7 @@ export function HeroStage({ title, subtitle, primaryCta }: HeroStageProps) {
               type="display-1"
               justify="center"
               textWrap="balance"
-              className="!text-amber-200 drop-shadow-sm tracking-tight"
+              className="!text-[#ff8600] drop-shadow-sm tracking-tight"
             >
               {title}
             </Heading>

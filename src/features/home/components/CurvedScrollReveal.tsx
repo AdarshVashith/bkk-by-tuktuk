@@ -7,7 +7,7 @@ interface CurvedScrollRevealProps {
 
 export function CurvedScrollReveal({
   children,
-  bgColor = "#fbf8f1",
+  bgColor = "#ffffff",
 }: CurvedScrollRevealProps) {
   return (
     <section

@@ -97,10 +97,9 @@ export function AnimatedServiceCards({ items }: AnimatedServiceCardsProps) {
             <div
               style={{
                 backgroundColor: item.color,
-                clipPath:
-                  "polygon(0 0, 50% 36px, 100% 0, 100% 100%, 0 100%)",
+                clipPath: "polygon(0 0, 50% 36px, 100% 0, 100% 100%, 0 100%)",
               }}
-              className="relative flex flex-1 flex-col justify-between overflow-hidden rounded-b-xl border-x-2 border-b-2 border-dashed border-[#f9ebd2]/65 px-5 pb-6 pt-12 text-center text-white shadow-lg transition-shadow duration-500 group-hover:shadow-2xl"
+              className="relative flex flex-1 flex-col justify-between overflow-hidden rounded-b-xl border-x-2 border-b-2 border-dashed border-[#fff0df]/65 px-5 pb-6 pt-12 text-center text-white shadow-lg transition-shadow duration-500 group-hover:shadow-2xl"
             >
               {/* Subtle Mandala Seal Watermark behind Title */}
               <div
@@ -122,13 +121,15 @@ export function AnimatedServiceCards({ items }: AnimatedServiceCardsProps) {
                     as="p"
                     size="sm"
                     justify="center"
-                    className="!text-white/90 leading-relaxed"
+                    className="leading-relaxed !text-white/90"
                   >
                     {item.tagline}
                   </Text>
                 </div>
 
-                <span className="inline-flex items-center justify-center gap-1 pt-2 text-xs font-semibold uppercase tracking-wider text-amber-200 underline decoration-amber-200/60 underline-offset-4 transition-all duration-300 group-hover:gap-2 group-hover:text-white">
+                <span
+                  className="inline-flex items-center justify-center gap-1 pt-2 text-xs font-semibold uppercase tracking-wider underline underline-offset-4 transition-all duration-300 group-hover:gap-2 text-white"
+                >
                   {item.exploreLabel}
                   <Icon icon="chevronRight" size="xsm" />
                 </span>

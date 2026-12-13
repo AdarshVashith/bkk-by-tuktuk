@@ -1,3 +1,4 @@
+import { TornEdge } from "@/features/home/components/TornEdge";
 import { getTranslations } from "next-intl/server";
 import { Badge, Heading, Text } from "@/components/astryx";
 import { Container } from "@/components/shared/Container";
@@ -9,39 +10,31 @@ import {
 import { BangkokRouteMapSvg } from "./BangkokRouteMapSvg";
 
 const SERVICE_CARD_COLORS: Record<string, string> = {
-  "day-tour": "#4E5A3E", // English Sage Olive
-  "night-tour": "#3F4E5A", // Muted English Slate
-  "shell-shuan-shim": "#8E5246", // Dusty English Rosewood
-  "michelin-food": "#9A744B", // Warm Antique Ochre
+  "day-tour": "#004c9e",
+  "night-tour": "#003873",
+  "shell-shuan-shim": "#0865b5",
+  "michelin-food": "#004586",
 };
 
-export async function CategorySection() {
+export async function CategorySection({
+  images,
+}: {
+  images: import("@/features/beta/content").SiteImages;
+}) {
   const t = await getTranslations("categories");
 
   const serviceItems: ServiceCardItem[] = experienceCategories.map((cat) => ({
     id: cat.id,
     name: t(`items.${cat.id}.name`),
     tagline: t(`items.${cat.id}.tagline`),
-    image: cat.image,
-    color: SERVICE_CARD_COLORS[cat.id] ?? "#9a3412",
+    image: images[cat.id],
+    color: SERVICE_CARD_COLORS[cat.id] ?? "#004c9e",
     exploreLabel: t("exploreLink"),
   }));
 
   return (
-    <section className="relative z-20 -mt-14 bg-[#f9ebd2] pb-16 pt-6 text-stone-900 md:-mt-20 md:pb-24 md:pt-8">
-      {/* Organic Torn-Paper Edge Overlapping the Hero Banner */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-12 h-14 w-full overflow-hidden md:-top-16 md:h-20"
-      >
-        <svg
-          viewBox="0 0 1440 120"
-          preserveAspectRatio="none"
-          className="h-full w-full fill-[#f9ebd2]"
-        >
-          <path d="M0,78 L36,64 L68,82 L108,52 L145,74 L192,38 L234,62 L278,44 L318,76 L362,56 L408,88 L448,66 L496,94 L542,72 L584,96 L628,68 L674,104 L718,84 L764,98 L812,64 L856,82 L904,48 L952,72 L996,42 L1046,66 L1094,34 L1144,58 L1192,30 L1242,56 L1288,36 L1338,60 L1388,38 L1440,54 L1440,120 L0,120 Z" />
-        </svg>
-      </div>
+    <section className="relative z-20 -mt-14 bg-[#fff0df] pb-16 pt-6 text-stone-900 md:-mt-20 md:pb-24 md:pt-8">
+      <TornEdge className="text-[#fff0df]" />
 
       {/* Shared SVG Scalloped Arch ClipPath (normalized 0..1 coordinates) */}
       <svg width="0" height="0" className="absolute" aria-hidden="true">
@@ -61,12 +54,12 @@ export async function CategorySection() {
               type="display-2"
               justify="center"
               textWrap="balance"
-              className="!text-[#9a3412]"
+              className="!text-[#004c9e]"
             >
               {t("title")}
             </Heading>
 
-            <div className="-rotate-2 rounded-md border border-dashed border-[#9a3412]/50 bg-[#fbf8f1] px-3 py-1 shadow-sm">
+            <div className="-rotate-2 rounded-md border border-dashed border-[#004c9e]/50 bg-[#ffffff] px-3 py-1 shadow-sm">
               <Badge label={t("eyebrow")} variant="orange" />
             </div>
 
@@ -93,17 +86,33 @@ export async function CategorySection() {
               <Heading
                 level={3}
                 type="display-3"
-                className="uppercase tracking-wide !text-[#9a3412]"
+                className="uppercase tracking-wide !text-[#004c9e]"
               >
                 Sawadee, Dear Traveler!
               </Heading>
-              <Text as="p" size="base" className="!text-stone-800 leading-relaxed">
-                Our crew crafts private TukTuk journeys through Bangkok with care — timed around morning temple bells, quiet canal alleys, and the exact hour street woks fire up.
+              <Text
+                as="p"
+                size="base"
+                className="!text-stone-800 leading-relaxed"
+              >
+                Our crew crafts private TukTuk journeys through Bangkok with
+                care — timed around morning temple bells, quiet canal alleys,
+                and the exact hour street woks fire up.
               </Text>
-              <Text as="p" size="base" className="!text-stone-800 leading-relaxed">
-                From 60-year-old Shell Shuan Shim family kitchens to Michelin-recognized night stalls, every route is built so you experience Bangkok like a local friend is showing you around.
+              <Text
+                as="p"
+                size="base"
+                className="!text-stone-800 leading-relaxed"
+              >
+                From 60-year-old Shell Shuan Shim family kitchens to
+                Michelin-recognized night stalls, every route is built so you
+                experience Bangkok like a local friend is showing you around.
               </Text>
-              <Text weight="semibold" size="lg" className="!text-[#9a3412] pt-1 italic">
+              <Text
+                weight="semibold"
+                size="lg"
+                className="!text-[#004c9e] pt-1 italic"
+              >
                 — The BKK by TukTuk Crew
               </Text>
             </div>
