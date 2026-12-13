@@ -1,0 +1,4 @@
+CREATE TABLE "BetaSettings" (id INTEGER PRIMARY KEY, settings JSONB NOT NULL);
+CREATE TABLE "Enquiry" (id TEXT PRIMARY KEY, reference TEXT NOT NULL UNIQUE, slot TEXT NOT NULL, vehicles INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'New', details JSONB NOT NULL, payment TEXT, expires TIMESTAMP(3), created TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX "Enquiry_slot_status_idx" ON "Enquiry"(slot,status);
+CREATE TABLE "Notice" (id TEXT PRIMARY KEY, enquiry TEXT NOT NULL, channel TEXT NOT NULL, message TEXT NOT NULL, sent TIMESTAMP(3));

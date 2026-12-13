@@ -24,6 +24,7 @@
     "@astryxdesign/theme-neutral": "^0.7.21",
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "@hookform/resolvers": "^7.0.12",
+    "@netlify/database": "^2.0.4",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "@stylexjs/stylex": "^0.19.2",

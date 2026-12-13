@@ -13,15 +13,11 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { AstryxThemeProvider } from "@/components/providers/AstryxThemeProvider";
 import { routing } from "@/i18n/routing";
-import { LOCALES, RTL_LOCALES, type AppLocale } from "@/types/global";
+import { RTL_LOCALES, type AppLocale } from "@/types/global";
 
 interface LocaleLayoutProps {
   children: ReactNode;
   params: Promise<{ locale: string }>;
-}
-
-export function generateStaticParams() {
-  return LOCALES.map((locale) => ({ locale }));
 }
 
 export async function generateMetadata({
