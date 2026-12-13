@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/src/generated/prisma/
+/playwright-report/
+/test-results/
+!.env.example
+
+# Private provider configuration
+*-keys.env
+
+.netlify/
