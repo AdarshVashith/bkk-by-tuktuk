@@ -1,0 +1,363 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum PublicationStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum AdminRole {
+  SUPER_ADMIN
+  CONTENT_MANAGER
+  BOOKING_MANAGER
+  REVIEWER
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+}
+
+enum BannerLocation {
+  HOMEPAGE_HERO
+  HOMEPAGE_MID
+  DAY_TOUR_BANNER
+  NIGHT_TOUR_BANNER
+  FOOD_TOUR_BANNER
+  SIGNATURE_SERVICE_BANNER
+  PROMOTIONAL_BANNER
+}
+
+model Category {
+  id          String       @id
+  name        String
+  experiences Experience[]
+}
+
+model Experience {
+  id            String            @id
+  slug          String            @unique
+  title         String
+  description   String
+  priceMinor    Int
+  durationHours Float
+  image         String
+  content       Json
+  active        Boolean           @default(true)
+  status        PublicationStatus @default(PUBLISHED)
+  featured      Boolean           @default(false)
+  displayOrder  Int               @default(0)
+  capacity      Int               @default(12)
+  categoryId    String
+  category      Category          @relation(fields: [categoryId], references: [id])
+  availability  Availability[]
+  bookings      Booking[]
+  reviews       Review[]
+  images        ExperienceImage[]
+}
+
+model ExperienceImage {
+  id           String      @id @default(uuid())
+  experienceId String
+  experience   Experience  @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+  mediaId      String?
+  media        MediaAsset? @relation(fields: [mediaId], references: [id], onDelete: SetNull)
+  url          String
+  altText      String?
+  displayOrder Int         @default(0)
+
+  @@index([experienceId])
+}
+
+model Availability {
+  id           String     @id @default(uuid())
+  experienceId String
+  experience   Experience @relation(fields: [experienceId], references: [id])
+  startsAt     DateTime   @db.Timestamptz(3)
+  capacity     Int
+  reserved     Int        @default(0)
+  bookings     Booking[]
+
+  @@unique([experienceId, startsAt])
+}
+
+model Customer {
+  id       String    @id @default(uuid())
+  fullName String
+  email    String
+  phone    String
+  bookings Booking[]
+}
+
+model Booking {
+  id              String       @id @default(uuid())
+  reference       String       @unique
+  requestKey      String       @unique
+  accessHash      String
+  experienceId    String
+  experience      Experience   @relation(fields: [experienceId], references: [id])
+  availabilityId  String
+  availability    Availability @relation(fields: [availabilityId], references: [id])
+  customerId      String
+  customer        Customer     @relation(fields: [customerId], references: [id])
+  guests          Int
+  unitPriceMinor  Int
+  totalMinor      Int
+  currency        String       @default("THB")
+  specialRequests String?
+  status          String       @default("PENDING_PAYMENT")
+  createdAt       DateTime     @default(now())
+  payments        Payment[]
+
+  @@index([experienceId])
+  @@index([customerId])
+}
+
+model Payment {
+  id                   String        @id @default(uuid())
+  bookingId            String
+  booking              Booking       @relation(fields: [bookingId], references: [id])
+  amountMinor          Int
+  status               PaymentStatus @default(PENDING)
+  provider             String?
+  providerOrderId      String?       @unique
+  transactionReference String?       @unique
+  createdAt            DateTime      @default(now())
+
+  @@index([bookingId])
+}
+
+model Restaurant {
+  id            String            @id
+  slug          String            @unique
+  sourceOrder   Int
+  nameEnglish   String
+  nameThai      String
+  catalogueCode String?
+  awardYearBe   Int?
+  province      String?
+  provinceThai  String?
+  venueType     String
+  cuisines      String[]
+  branch        String?
+  address       String?
+  phone         String?
+  dishesEnglish String[]
+  dishesThai    String[]
+  openingDays   String?
+  openingHours  String?
+  priceRange    String?
+  latitude      Float?
+  longitude     Float?
+  qualityFlags  String[]
+  searchText    String
+  sourceFields  Json
+  description   String?
+  googleMapsUrl String?
+  image         String?
+  featured      Boolean           @default(false)
+  status        PublicationStatus @default(PUBLISHED)
+  updatedAt     DateTime          @default(now()) @updatedAt
+
+  @@index([province])
+  @@index([awardYearBe])
+  @@index([sourceOrder])
+  @@index([status, featured])
+}
+
+model AdminUser {
+  id           String         @id @default(uuid())
+  email        String         @unique
+  name         String
+  passwordHash String
+  role         AdminRole      @default(CONTENT_MANAGER)
+  active       Boolean        @default(true)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  sessions     AdminSession[]
+  auditLogs    AuditLog[]
+}
+
+model AdminSession {
+  id          String    @id @default(uuid())
+  tokenHash   String    @unique
+  adminUserId String
+  adminUser   AdminUser @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+  expiresAt   DateTime
+  createdAt   DateTime  @default(now())
+
+  @@index([adminUserId])
+}
+
+model AuditLog {
+  id          String    @id @default(uuid())
+  adminUserId String
+  adminUser   AdminUser @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+  action      String
+  entityType  String
+  entityId    String
+  summary     String
+  metadata    Json?
+  createdAt   DateTime  @default(now())
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
+
+model SignatureService {
+  id           String            @id @default(uuid())
+  slug         String            @unique
+  title        String
+  tagline      String
+  description  String
+  image        String
+  accentColor  String            @default("#4E5A3E")
+  displayOrder Int               @default(0)
+  featured     Boolean           @default(true)
+  status       PublicationStatus @default(PUBLISHED)
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+}
+
+model Banner {
+  id           String            @id @default(uuid())
+  title        String
+  heading      String
+  subheading   String?
+  ctaText      String?
+  ctaUrl       String?
+  desktopImage String
+  mobileImage  String?
+  status       PublicationStatus @default(DRAFT)
+  enabled      Boolean           @default(true)
+  displayOrder Int               @default(0)
+  startsAt     DateTime?
+  endsAt       DateTime?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  placements   BannerPlacement[]
+}
+
+model BannerPlacement {
+  id           String         @id @default(uuid())
+  bannerId     String
+  banner       Banner         @relation(fields: [bannerId], references: [id], onDelete: Cascade)
+  location     BannerLocation
+  pageKey      String?
+  displayOrder Int            @default(0)
+
+  @@unique([bannerId, location])
+  @@index([location])
+}
+
+model HomepageSection {
+  id           String            @id @default(uuid())
+  key          String            @unique
+  heading      String
+  subheading   String?
+  layout       String            @default("default")
+  enabled      Boolean           @default(true)
+  displayOrder Int               @default(0)
+  status       PublicationStatus @default(PUBLISHED)
+  config       Json?
+  updatedAt    DateTime          @updatedAt
+}
+
+model Review {
+  id            String            @id @default(uuid())
+  customerName  String
+  origin        String?
+  rating        Int               @default(5)
+  reviewText    String
+  source        String            @default("Direct")
+  sourceUrl     String?
+  customerPhoto String?
+  experienceId  String?
+  experience    Experience?       @relation(fields: [experienceId], references: [id], onDelete: SetNull)
+  reviewDate    DateTime          @default(now())
+  approved      Boolean           @default(false)
+  featured      Boolean           @default(false)
+  status        PublicationStatus @default(DRAFT)
+  displayOrder  Int               @default(0)
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  @@index([status, approved, featured])
+}
+
+model MediaAsset {
+  id               String            @id @default(uuid())
+  title            String
+  url              String
+  mimeType         String            @default("image/jpeg")
+  sizeBytes        Int               @default(0)
+  width            Int?
+  height           Int?
+  folder           String            @default("general")
+  altText          String?
+  description      String?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  experienceImages ExperienceImage[]
+
+  @@index([folder])
+}
+
+model FAQ {
+  id           String            @id @default(uuid())
+  question     String
+  answer       String
+  category     String            @default("general")
+  displayOrder Int               @default(0)
+  status       PublicationStatus @default(PUBLISHED)
+  updatedAt    DateTime          @updatedAt
+}
+
+model SiteSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model Translation {
+  id        String   @id @default(uuid())
+  locale    String
+  namespace String
+  key       String
+  value     String
+  updatedAt DateTime @updatedAt
+
+  @@unique([locale, namespace, key])
+}
+
+model BetaSettings {
+  id Int @id
+  settings Json
+}
+model Enquiry {
+  id String @id
+  reference String @unique
+  slot String
+  vehicles Int
+  status String @default("New")
+  details Json
+  payment String?
+  expires DateTime?
+  created DateTime @default(now())
+  @@index([slot,status])
+}
+model Notice {
+  id String @id @default(uuid())
+  enquiry String
+  channel String
+  message String
+  sent DateTime?
+}
