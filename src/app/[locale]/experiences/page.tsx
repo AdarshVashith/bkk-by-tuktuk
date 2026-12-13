@@ -1,9 +1,9 @@
+import { localizedSettings } from "@/features/beta/server";
+import { Catalogue } from "@/features/beta/Catalogue";
 import { Suspense } from "react";
-import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Container } from "@/components/shared/Container";
+import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import type { ExperienceCategoryId } from "@/config/categories";
-import { ExperiencesCatalogue } from "@/features/experiences/components/ExperiencesCatalogue";
 
 const VALID_CATEGORIES = new Set<ExperienceCategoryId>([
   "all",
@@ -25,12 +25,17 @@ async function CatalogueContent({
 }) {
   const resolvedSearchParams = await searchParams;
   const rawCategory = resolvedSearchParams.category as
-    | ExperienceCategoryId
-    | undefined;
+    ExperienceCategoryId | undefined;
   const initialCategory: ExperienceCategoryId =
     rawCategory && VALID_CATEGORIES.has(rawCategory) ? rawCategory : "all";
 
-  return <ExperiencesCatalogue initialCategory={initialCategory} />;
+  return (
+    <Catalogue
+      key={initialCategory}
+      initial={initialCategory}
+      tours={(await localizedSettings(await getLocale())).tours}
+    />
+  );
 }
 
 export default async function ExperiencesPage({
@@ -42,21 +47,22 @@ export default async function ExperiencesPage({
   const t = await getTranslations("catalogue");
 
   return (
-    <section className="pb-12 pt-24 md:pb-16 md:pt-28">
-      <Container>
-        <div className="flex flex-col gap-10">
-          <SectionHeading
-            eyebrow={t("eyebrow")}
-            eyebrowVariant="orange"
-            title={t("title")}
-            subtitle={t("subtitle")}
-          />
-
+    <section className="pb-32 pt-24 md:pb-44 md:pt-28">
+      <div className="mx-auto w-full px-4 sm:px-6 md:max-w-[calc(76rem+528px)] md:pl-[264px] md:pr-[clamp(24px,calc(50%_-_38rem),264px)]">
+        <div className="relative flex flex-col gap-6 md:min-h-[300px]">
+          <div className="mb-4">
+            <SectionHeading
+              eyebrow={t("eyebrow")}
+              eyebrowVariant="orange"
+              title={t("title")}
+              subtitle={t("subtitle")}
+            />
+          </div>
           <Suspense fallback={null}>
             <CatalogueContent searchParams={searchParams} />
           </Suspense>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

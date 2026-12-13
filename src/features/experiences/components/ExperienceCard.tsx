@@ -5,22 +5,22 @@ import { useTranslations } from "next-intl";
 import { AspectRatio, Badge, Button, Heading, Icon, Text } from "@/components/astryx";
 import { experienceCategories } from "@/config/categories";
 import { Link } from "@/i18n/navigation";
-import { buildWhatsAppUrl } from "@/lib/constants";
 import { formatThb } from "@/lib/utils";
 import type { Experience } from "../types/experience";
 
 const PASTEL_CARD_BODY: Record<string, string> = {
-  "day-tour": "bg-[#EEF4EB]", // Soft English Sage Tint
-  "night-tour": "bg-[#ECF2F7]", // Soft Slate Sky Tint
-  "shell-shuan-shim": "bg-[#F9EFEA]", // Soft Rosewood Blush
-  "michelin-food": "bg-[#FBF3E4]", // Soft Warm Cream Tint
+  "day-tour": "bg-[#eef5fc]",
+  "night-tour": "bg-[#e3effb]",
+  "shell-shuan-shim": "bg-[#fff0df]",
+  "michelin-food": "bg-[#fff6eb]",
 };
 
 interface ExperienceCardProps {
   experience: Experience;
+  onBook?: () => void;
 }
 
-export function ExperienceCard({ experience }: ExperienceCardProps) {
+export function ExperienceCard({ experience, onBook }: ExperienceCardProps) {
   const tCat = useTranslations("categories.items");
   const tCard = useTranslations("catalogue");
 
@@ -31,15 +31,14 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
   const categoryName = tCat(`${experience.category}.name`);
   const pastelBg = PASTEL_CARD_BODY[experience.category] ?? "bg-stone-50";
 
-  const inquiryHref = buildWhatsAppUrl(
-    `Sawadee! I'd like to inquire about "${experience.title}" (${experience.durationHours}h, ${formatThb(experience.priceThb)}).`,
-  );
 
   return (
     <article
       id={experience.slug}
-      className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-white/80 p-2.5 shadow-md transition-shadow duration-300 hover:shadow-xl ${pastelBg}`}
+      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/80 p-2.5 shadow-md transition-shadow duration-300 hover:shadow-xl ${pastelBg}`}
     >
+      {onBook && <button type="button" aria-label={`Book ${experience.title}`}
+        onClick={onBook} className="absolute inset-0 z-10 cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700" />}
       {/* Inset Rounded Image Frame */}
       <div className="relative overflow-hidden rounded-xl bg-stone-200">
         <AspectRatio ratio={16 / 11}>
@@ -66,7 +65,7 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
               <Icon icon="clock" size="xsm" />
               {experience.durationHours}h · {experience.departureWindow}
             </span>
-            <span className="font-semibold text-amber-700">
+            <span className="font-semibold text-[#004c9e]">
               ★ {experience.rating.toFixed(1)}
             </span>
           </div>
@@ -90,7 +89,7 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
           </Text>
         </div>
 
-        <div className="flex items-end justify-between gap-2 border-t border-stone-900/10 pt-3">
+        <div className="flex flex-wrap items-end justify-between gap-2 border-t border-stone-900/10 pt-3">
           <div className="flex flex-col">
             <Text size="xsm" className="!text-stone-600">
               {tCard("privateRide")} · {tCard("perPerson")}
@@ -100,21 +99,21 @@ export function ExperienceCard({ experience }: ExperienceCardProps) {
             </Text>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="relative z-20 flex items-center gap-1.5">
             <Button
               label={tCard("viewDetails")}
               variant="ghost"
               size="sm"
-              href={`/experiences?category=${experience.category}#${experience.slug}`}
+              href={`/experiences/${experience.slug}`}
               as={Link as never}
             />
             <Button
               label={tCard("bookCta")}
               variant="primary"
               size="sm"
-              href={inquiryHref}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...(onBook ? { onClick: onBook } : {
+                href: `/booking?experience=${experience.slug}`, as: Link as never,
+              })}
             />
           </div>
         </div>
