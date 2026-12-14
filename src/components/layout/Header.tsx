@@ -1,7 +1,6 @@
 "use client";
 
 import { BrandLogo } from "@/components/shared/BrandLogo";
-import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button, Icon, Selector, TopNav } from "@/components/astryx";
 import { primaryNavItems } from "@/config/navigation";
@@ -15,21 +14,6 @@ export function Header({ logo }: { logo: string }) {
   const locale = useLocale() as AppLocale;
   const router = useRouter();
   const pathname = usePathname();
-  const isHome = pathname === "/";
-
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isTopHovered, setIsTopHovered] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => {
-      setIsScrolled(window.scrollY > 40);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const isVisible = !isHome || isScrolled || isTopHovered;
 
   const handleLocaleChange = (nextLocale: string | null) => {
     if (!nextLocale || nextLocale === locale) return;
@@ -38,24 +22,7 @@ export function Header({ logo }: { logo: string }) {
 
   return (
     <>
-      {/* Invisible top-edge hover sensor on homepage so hovering the top brings the header down */}
-      {isHome && !isVisible ? (
-        <div
-          aria-hidden="true"
-          onMouseEnter={() => setIsTopHovered(true)}
-          className="fixed inset-x-0 top-0 z-50 h-14"
-        />
-      ) : null}
-
-      <header
-        onMouseEnter={() => setIsTopHovered(true)}
-        onMouseLeave={() => setIsTopHovered(false)}
-        className={`fixed inset-x-0 top-0 z-40 border-b border-stone-200/70 bg-[#ffffff]/95 backdrop-blur-md transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
-          isVisible
-            ? "translate-y-0 opacity-100"
-            : "-translate-y-full opacity-0 pointer-events-none"
-        }`}
-      >
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-stone-200/70 bg-[#ffffff]/95 backdrop-blur-md">
         <div className="mx-auto max-w-[1440px] px-2 sm:px-4 lg:px-6">
           <TopNav
             label="Primary navigation"
