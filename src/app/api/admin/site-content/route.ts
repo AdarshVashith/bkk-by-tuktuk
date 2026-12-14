@@ -131,7 +131,13 @@ export async function POST(req: Request) {
           ? [op.tour.image, ...op.tour.gallery]
           : [];
     const uploads = await tx.mediaAsset.findMany({
-      where: { url: { in: assets, startsWith: "/uploads/" } },
+      where: {
+        url: { in: assets },
+        OR: [
+          { url: { startsWith: "/uploads/" } },
+          { url: { startsWith: "/api/media/" } },
+        ],
+      },
       select: { url: true },
     });
     const allowed = new Set([
