@@ -33,7 +33,7 @@ export async function CategorySection({
   }));
 
   return (
-    <section className="relative z-20 -mt-14 bg-[#fff0df] pb-16 pt-6 text-stone-900 md:-mt-20 md:pb-24 md:pt-8">
+    <section className="relative z-20 bg-[#fff0df] pb-16 pt-6 text-stone-900 md:pb-24 md:pt-8">
       <TornEdge className="text-[#fff0df]" />
 
       {/* Shared SVG Scalloped Arch ClipPath (normalized 0..1 coordinates) */}
