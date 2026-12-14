@@ -237,14 +237,15 @@ export function AdminUsersModule() {
   });
   const [msg, setMsg] = useState("");
 
-  const load = () =>
-    adminApi<typeof users>("/api/admin/users")
+  const load = useCallback(() => {
+    return adminApi<typeof users>("/api/admin/users")
       .then(setUsers)
       .catch((e) => setMsg(e.message));
+  }, []);
 
   useEffect(() => {
     load();
-  }, []);
+  }, [load]);
 
   return (
     <div className="space-y-6">

@@ -85,9 +85,11 @@ export function AdminExperiencesModule({
   } | null>(null);
   const [msg, setMsg] = useState("");
 
-  useEffect(() => {
+  const [prevInitialCategory, setPrevInitialCategory] = useState(initialCategory);
+  if (initialCategory !== prevInitialCategory) {
+    setPrevInitialCategory(initialCategory);
     setCategoryId(initialCategory);
-  }, [initialCategory]);
+  }
 
   const load = useCallback(() => {
     const params = new URLSearchParams();

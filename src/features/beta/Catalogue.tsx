@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { CategoryFilter } from "@/features/experiences/components/CategoryFilter";
+import { TextInput } from "@/components/astryx";
 import type { ExperienceCategoryId } from "@/config/categories";
 import type { Tour } from "./rules";
 import { useTranslations, useLocale } from "next-intl";
@@ -11,11 +12,14 @@ const PAGE_SIZE = 6;
 export function Catalogue({
   tours,
   initial,
+  initialQuery = "",
 }: {
   tours: Tour[];
   initial: ExperienceCategoryId;
+  initialQuery?: string;
 }) {
   const [category, set] = useState(initial);
+  const [query, setQuery] = useState(initialQuery);
   const t = useTranslations("categories");
   const zh = useLocale() === "zh";
   const counts = {
@@ -35,8 +39,15 @@ export function Catalogue({
   const max = Math.max(...items.map((x) => x.price), 0);
   const [page, setPage] = useState(1);
   const grid = useRef<HTMLDivElement>(null);
+  const normalizedQuery = query.trim().toLowerCase();
   const results = items.filter(
-    (x) => x.price <= (price || max) && (!duration || x.duration === duration),
+    (x) =>
+      x.price <= (price || max) &&
+      (!duration || x.duration === duration) &&
+      (!normalizedQuery ||
+        x.title.toLowerCase().includes(normalizedQuery) ||
+        x.description.toLowerCase().includes(normalizedQuery) ||
+        x.categories.some((c) => c.toLowerCase().includes(normalizedQuery))),
   );
   const pages = Math.ceil(results.length / PAGE_SIZE);
   const start = (page - 1) * PAGE_SIZE;
@@ -48,6 +59,23 @@ export function Catalogue({
 
   return (
     <div className="space-y-6">
+      <div className="max-w-md">
+        <TextInput
+          label="Search experiences"
+          isLabelHidden
+          type="search"
+          size="md"
+          width="100%"
+          startIcon="search"
+          hasClear
+          placeholder="Search experiences by name or keyword…"
+          value={query}
+          onChange={(v) => {
+            setPage(1);
+            setQuery(v);
+          }}
+        />
+      </div>
       <CategoryFilter
         value={category}
         counts={counts}

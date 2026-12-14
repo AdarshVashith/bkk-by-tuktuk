@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { Heading, Icon, Text } from "@/components/astryx";
+import { Button, Heading, Icon, Text, TextInput } from "@/components/astryx";
 import { CTAButton } from "@/components/shared/CTAButton";
 import { Container } from "@/components/shared/Container";
+import { useRouter } from "@/i18n/navigation";
 
 interface HeroStageProps {
   images: string[];
@@ -19,6 +20,8 @@ export function HeroStage({
   subtitle,
   primaryCta,
 }: HeroStageProps) {
+  const router = useRouter();
+  const [searchQuery, setSearchQuery] = useState("");
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -155,9 +158,9 @@ export function HeroStage({
             )}
           </div>
         )}
-        {/* Subtle scroll cue visible only before scrolling */}
+        {/* Subtle scroll cue visible only before scrolling — positioned cleanly below search bar */}
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-20 z-20 flex justify-center will-change-[opacity] md:bottom-24"
+          className="pointer-events-none absolute inset-x-0 bottom-8 z-20 flex justify-center will-change-[opacity] md:bottom-10"
           style={{ opacity: "max(0, calc(1 - var(--hero-progress) * 5))" }}
         >
           <div className="flex items-center gap-1.5 rounded-full border border-white/25 bg-stone-950/65 px-4 py-1.5 text-xs font-medium tracking-wide text-white shadow-md backdrop-blur-md">
@@ -166,8 +169,8 @@ export function HeroStage({
           </div>
         </div>
 
-        {/* Center-bottom editorial copy with generous clearance above torn-paper edge */}
-        <Container className="relative z-10 pb-24 md:pb-32">
+        {/* Center-bottom editorial copy with generous clearance above torn-paper edge & scroll cue */}
+        <Container className="relative z-10 pb-24 md:pb-28">
           <div
             className="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center will-change-[transform,opacity]"
             style={{
@@ -206,6 +209,49 @@ export function HeroStage({
               />
             </div>
           </div>
+
+          {/* Astryx-styled Spacious Hero Search Bar */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              const trimmed = searchQuery.trim();
+              router.push(
+                trimmed
+                  ? `/experiences?q=${encodeURIComponent(trimmed)}`
+                  : "/experiences",
+              );
+            }}
+            role="search"
+            aria-label="Search Bangkok experiences"
+            className="mx-auto mt-6 flex w-full max-w-2xl items-center gap-2 rounded-2xl border border-stone-200/90 bg-white/95 p-2 shadow-2xl backdrop-blur-md transition-shadow focus-within:border-[#004c9e]/40 focus-within:ring-4 focus-within:ring-[#004c9e]/15"
+          >
+            <div className="min-w-0 flex-1">
+              <TextInput
+                label="Search Bangkok experiences"
+                isLabelHidden
+                type="search"
+                size="lg"
+                width="100%"
+                startIcon="search"
+                hasClear
+                placeholder="Search temples, night markets, Michelin food…"
+                value={searchQuery}
+                onChange={setSearchQuery}
+                controlStyle={{
+                  border: "none",
+                  background: "transparent",
+                  boxShadow: "none",
+                }}
+              />
+            </div>
+            <Button
+              label="Search"
+              type="submit"
+              variant="primary"
+              size="lg"
+              endContent={<Icon icon="chevronRight" size="sm" />}
+            />
+          </form>
         </Container>
       </div>
     </section>

@@ -15,24 +15,26 @@ const VALID_CATEGORIES = new Set<ExperienceCategoryId>([
 
 interface ExperiencesPageProps {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ category?: string }>;
+  searchParams: Promise<{ category?: string; q?: string }>;
 }
 
 async function CatalogueContent({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string }>;
+  searchParams: Promise<{ category?: string; q?: string }>;
 }) {
   const resolvedSearchParams = await searchParams;
   const rawCategory = resolvedSearchParams.category as
     ExperienceCategoryId | undefined;
   const initialCategory: ExperienceCategoryId =
     rawCategory && VALID_CATEGORIES.has(rawCategory) ? rawCategory : "all";
+  const initialQuery = resolvedSearchParams.q?.trim() ?? "";
 
   return (
     <Catalogue
-      key={initialCategory}
+      key={`${initialCategory}:${initialQuery}`}
       initial={initialCategory}
+      initialQuery={initialQuery}
       tours={(await localizedSettings(await getLocale())).tours}
     />
   );
