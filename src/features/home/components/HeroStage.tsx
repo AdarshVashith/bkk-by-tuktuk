@@ -23,7 +23,6 @@ export function HeroStage({
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
   const slide = index % images.length;
   useEffect(() => {
@@ -34,16 +33,12 @@ export function HeroStage({
     return () => preference.removeEventListener("change", sync);
   }, []);
   useEffect(() => {
-    if (images.length < 2 || paused || reduced) return;
+    if (images.length < 2 || reduced) return;
     const timer = window.setInterval(() => {
       if (!document.hidden) setIndex((i) => (i + 1) % images.length);
     }, 6000);
     return () => window.clearInterval(timer);
-  }, [images.length, paused, reduced]);
-  function move(offset: number) {
-    setPaused(true);
-    setIndex((slide + images.length + offset) % images.length);
-  }
+  }, [images.length, reduced, slide]);
   const stageRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -124,38 +119,25 @@ export function HeroStage({
 
         {images.length > 1 && (
           <div
-            role="group"
-            aria-label="Hero carousel"
-            className="absolute top-24 right-4 z-20 flex items-center rounded-full bg-black/60 px-1 text-white shadow-md md:right-10 md:top-28 [&_button]:size-11 [&_button]:cursor-pointer [&_button]:rounded-full [&_button:hover]:bg-white/20"
+            role="tablist"
+            aria-label="Hero banner slides"
+            className="absolute inset-x-0 bottom-3 z-20 flex items-center justify-center gap-2 md:bottom-4"
           >
-            <button
-              aria-label="Previous banner"
-              className="text-2xl"
-              onClick={() => move(-1)}
-            >
-              ‹
-            </button>
-            <span
-              aria-live={paused || reduced ? "polite" : "off"}
-              className="px-1 text-sm font-semibold tabular-nums"
-            >
-              {slide + 1} / {images.length}
-            </span>
-            <button
-              aria-label="Next banner"
-              className="text-2xl"
-              onClick={() => move(1)}
-            >
-              ›
-            </button>
-            {!reduced && (
+            {images.map((_, i) => (
               <button
-                aria-label={paused ? "Play banners" : "Pause banners"}
-                onClick={() => setPaused(!paused)}
-              >
-                {paused ? "▶" : "Ⅱ"}
-              </button>
-            )}
+                key={i}
+                type="button"
+                role="tab"
+                aria-selected={i === slide}
+                aria-label={`Banner ${i + 1} of ${images.length}`}
+                onClick={() => setIndex(i)}
+                className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${
+                  i === slide
+                    ? "w-6 bg-white shadow-sm"
+                    : "w-2 bg-white/50 hover:bg-white/80"
+                }`}
+              />
+            ))}
           </div>
         )}
         {/* Subtle scroll cue visible only before scrolling — positioned cleanly below search bar */}

@@ -39,7 +39,7 @@ const builtins = keys.map((k) => ({
   title: slots[k] + " · default",
 }));
 const field =
-  "w-full rounded-xl border border-slate-300 bg-white p-3 font-normal text-base text-slate-900";
+  "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 shadow-xs transition focus:border-[#004c9e] focus:outline-none focus:ring-2 focus:ring-[#004c9e]/15";
 const link =
   "cursor-pointer text-sm font-semibold text-[#004c9e] underline underline-offset-4";
 const errorText = (e: unknown) =>
@@ -199,26 +199,72 @@ export function SiteEditor({
       setBusy(false);
     }
   }
-  function picker(label: string, url: string, choose: (url: string) => void) {
-    return (
+  function picker(
+    label: string,
+    url: string,
+    choose: (url: string) => void,
+    variant: "banner" | "compact" = "compact",
+  ) {
+    const selectedAsset = assets.find((a) => a.url === url);
+    const isBanner = variant === "banner";
+    const previewBox = (
+      <div
+        className={
+          isBanner
+            ? "relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100"
+            : "relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100"
+        }
+      >
+        {url ? (
+          <>
+            <Image
+              src={url}
+              fill
+              unoptimized
+              alt={label}
+              className="object-cover"
+            />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/65 via-slate-950/20 to-transparent px-3 py-2">
+              <p className="truncate text-xs font-medium text-white">
+                {selectedAsset?.title ?? url}
+              </p>
+            </div>
+          </>
+        ) : (
+          <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 p-4 text-center text-slate-400">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              className="h-8 w-8 text-slate-300"
+              aria-hidden="true"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <circle cx="8.5" cy="10" r="1.5" />
+              <path d="m21 15-4.5-4.5a1.5 1.5 0 0 0-2.1 0L7 18" />
+            </svg>
+            <span className="text-xs font-medium text-slate-500">
+              No image selected
+            </span>
+          </div>
+        )}
+      </div>
+    );
+
+    const controls = (
       <div className="space-y-3">
-        <Image
-          src={url || imageDefaults.hero}
-          width={440}
-          height={240}
-          unoptimized
-          alt={label}
-          className="h-36 w-full rounded-xl bg-slate-50 object-contain"
-        />
-        <label className="block font-semibold">
-          {label}
+        <label className="block space-y-1.5">
+          <span className="block text-xs font-semibold uppercase tracking-wide text-slate-500">
+            {isBanner ? "Image source" : label}
+          </span>
           <select
             className={field}
             value={url}
             required
             onChange={(e) => choose(e.target.value)}
           >
-            <option value="">Choose an image</option>
+            <option value="">Choose an image from library…</option>
             {assets.map((a, i) => (
               <option key={i} value={a.url}>
                 {a.title}
@@ -226,11 +272,42 @@ export function SiteEditor({
             ))}
           </select>
         </label>
-        <label className={link}>
-          Upload image
+
+        <label
+          className={`group flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50/80 px-3.5 py-2.5 transition hover:border-[#004c9e] hover:bg-blue-50/40 ${
+            busy ? "pointer-events-none opacity-60" : ""
+          }`}
+        >
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#004c9e] shadow-xs ring-1 ring-slate-200/80 transition group-hover:bg-[#004c9e] group-hover:text-white">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                className="h-4 w-4"
+                aria-hidden="true"
+              >
+                <path d="M12 16V4" />
+                <path d="m7 9 5-5 5 5" />
+                <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+              </svg>
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold text-slate-800">
+                {busy ? "Uploading image…" : "Upload new image"}
+              </p>
+              <p className="truncate text-xs text-slate-500">
+                JPG, PNG, WebP or AVIF · max 5 MB
+              </p>
+            </div>
+          </div>
+          <span className="shrink-0 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 shadow-2xs transition group-hover:border-[#004c9e]/40 group-hover:text-[#004c9e]">
+            Browse
+          </span>
           <input
             type="file"
-            className="block max-w-full text-sm"
+            className="sr-only"
             disabled={busy}
             accept="image/jpeg,image/png,image/avif,image/webp"
             onChange={async (e) => {
@@ -258,6 +335,22 @@ export function SiteEditor({
             }}
           />
         </label>
+      </div>
+    );
+
+    if (isBanner) {
+      return (
+        <div className="grid gap-5 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:items-center">
+          {previewBox}
+          {controls}
+        </div>
+      );
+    }
+
+    return (
+      <div className="space-y-3">
+        {previewBox}
+        {controls}
       </div>
     );
   }
@@ -288,30 +381,101 @@ export function SiteEditor({
       setPicks(next);
     };
     return (
-      <div className="space-y-5">
-        <Heading level={1}>{hero ? "Hero Carousel" : "Top Tours"}</Heading>
-        <p>
-          {hero
-            ? "The first photo is the opening banner. Add up to 10 photos to rotate every 6 seconds. One photo keeps the hero static."
-            : "Choose published tours to show below the Bangkok map. Remove all tours to hide this section."}
-        </p>
+      <div className="space-y-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Heading level={1}>
+                {hero ? "Hero Carousel" : "Top Tours"}
+              </Heading>
+              {hero && (
+                <Badge
+                  label={`${picks.length} / 10 ${picks.length === 1 ? "slide · Static" : "slides · 6s rotation"}`}
+                  variant="blue"
+                />
+              )}
+            </div>
+            <p className="text-sm text-slate-600">
+              {hero
+                ? "The first photo is the opening banner. Add up to 10 photos to rotate every 6 seconds."
+                : "Choose published tours to show below the Bangkok map. Remove all tours to hide this section."}
+            </p>
+          </div>
+          {hero && (
+            <Button
+              label="+ Add banner"
+              variant="secondary"
+              isDisabled={busy || picks.length >= 10}
+              onClick={() => setPicks([...picks, ""])}
+            />
+          )}
+        </div>
+
         <fieldset disabled={busy} className="space-y-4">
           {picks.map((value, i) => {
             const item = data.tours.find((t) => t.slug === value);
             return (
               <Card key={i} padding={4} elevation="low">
-                <div className="flex flex-wrap items-center gap-4">
-                  <Badge label={String(i + 1)} variant="blue" />
-                  {hero ? (
-                    <div className="min-w-0 flex-1 basis-72">
-                      {picker("Banner " + (i + 1), value, (url) =>
+                {hero ? (
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                      <div className="flex items-center gap-2.5">
+                        <Badge
+                          label={i === 0 ? "Banner 1 · Opening" : `Banner ${i + 1}`}
+                          variant={i === 0 ? "blue" : "neutral"}
+                        />
+                        <span className="text-xs font-medium text-slate-500">
+                          {i === 0
+                            ? "Shown immediately on page load"
+                            : `Appears after ${i * 6}s`}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        {i > 0 && (
+                          <button
+                            type="button"
+                            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+                            onClick={() => move(i, -1)}
+                          >
+                            ↑ Move up
+                          </button>
+                        )}
+                        {i < picks.length - 1 && (
+                          <button
+                            type="button"
+                            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+                            onClick={() => move(i, 1)}
+                          >
+                            ↓ Move down
+                          </button>
+                        )}
+                        {picks.length > 1 && (
+                          <button
+                            type="button"
+                            className="rounded-lg border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700 transition hover:bg-red-100"
+                            onClick={() =>
+                              setPicks(picks.filter((_, j) => i !== j))
+                            }
+                          >
+                            Remove
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                    {picker(
+                      "Banner " + (i + 1),
+                      value,
+                      (url) =>
                         setPicks((prev) =>
                           prev.map((x, j) => (i === j ? url : x)),
                         ),
-                      )}
-                    </div>
-                  ) : (
-                    item && (
+                      "banner",
+                    )}
+                  </div>
+                ) : (
+                  <div className="flex flex-wrap items-center gap-4">
+                    <Badge label={String(i + 1)} variant="blue" />
+                    {item && (
                       <>
                         <Image
                           src={item.image}
@@ -329,21 +493,28 @@ export function SiteEditor({
                           </p>
                         </div>
                       </>
-                    )
-                  )}
-                  <div className="flex flex-wrap gap-3">
-                    {i > 0 && (
-                      <button className={link} onClick={() => move(i, -1)}>
-                        Move up
-                      </button>
                     )}
-                    {i < picks.length - 1 && (
-                      <button className={link} onClick={() => move(i, 1)}>
-                        Move down
-                      </button>
-                    )}
-                    {(!hero || picks.length > 1) && (
+                    <div className="flex flex-wrap gap-3">
+                      {i > 0 && (
+                        <button
+                          type="button"
+                          className={link}
+                          onClick={() => move(i, -1)}
+                        >
+                          Move up
+                        </button>
+                      )}
+                      {i < picks.length - 1 && (
+                        <button
+                          type="button"
+                          className={link}
+                          onClick={() => move(i, 1)}
+                        >
+                          Move down
+                        </button>
+                      )}
                       <button
+                        type="button"
                         className="text-sm font-semibold text-red-700 underline"
                         onClick={() =>
                           setPicks(picks.filter((_, j) => i !== j))
@@ -351,19 +522,13 @@ export function SiteEditor({
                       >
                         Remove
                       </button>
-                    )}
+                    </div>
                   </div>
-                </div>
+                )}
               </Card>
             );
           })}
-          {hero ? (
-            <Button
-              label="+ Add banner"
-              isDisabled={busy || picks.length >= 10}
-              onClick={() => setPicks([...picks, ""])}
-            />
-          ) : (
+          {!hero && (
             <label className="block font-semibold">
               Add a tour
               <select
@@ -388,8 +553,18 @@ export function SiteEditor({
             </label>
           )}
         </fieldset>
-        <div className="sticky bottom-0 z-10 space-y-2 bg-white p-4 shadow-md">
-          {messages}
+
+        <div className="sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white/95 px-5 py-3.5 shadow-lg backdrop-blur">
+          <div className="min-w-0 flex-1">
+            {messages}
+            {!error && !notice && (
+              <p className="text-xs text-slate-500">
+                {picks.includes("")
+                  ? "Select or upload an image for every banner slot before saving."
+                  : "Changes take effect on the live homepage as soon as you save."}
+              </p>
+            )}
+          </div>
           <Button
             variant="primary"
             size="lg"

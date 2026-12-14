@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Badge, Button, Drawer, Icon, Text } from "@/components/astryx";
@@ -153,7 +154,15 @@ export function AdminWorkspace({
     router.refresh();
   }
 
-  const [expanded, setExpanded] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState<string | null>("Home Page");
+  const activeGroup = SIDEBAR_GROUPS.find((g) =>
+    g.items.some((item) => item.key === active),
+  );
+  const activeItemLabel =
+    active === "dashboard"
+      ? "Dashboard"
+      : (activeGroup?.items.find((i) => i.key === active)?.label ?? "Admin");
+
   const sidebarNav = (
     <nav aria-label="BKK Admin navigation" className="space-y-1 p-3">
       {canSeeGroup(admin.role, "dashboard") && (
@@ -163,11 +172,10 @@ export function AdminWorkspace({
             aria-current={active === "dashboard" ? "page" : undefined}
             onClick={() => {
               setActive("dashboard");
-              setExpanded(null);
               setMobileMenuOpen(false);
               window.scrollTo({ top: 0, behavior: "instant" });
             }}
-            className={`block w-full cursor-pointer rounded-xl px-4 py-3 text-start text-base font-semibold transition-colors ${active === "dashboard" ? "bg-[#004c9e] text-white" : "text-[#112c4a] hover:bg-stone-50"}`}
+            className={`block w-full cursor-pointer rounded-xl px-4 py-2.5 text-start text-sm font-semibold transition-colors ${active === "dashboard" ? "bg-[#004c9e] text-white shadow-xs" : "text-[#112c4a] hover:bg-stone-100"}`}
           >
             Dashboard
           </button>
@@ -184,7 +192,7 @@ export function AdminWorkspace({
               type="button"
               aria-expanded={open}
               onClick={() => setExpanded(open ? null : group.heading)}
-              className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-4 py-3 text-start text-base font-semibold transition-colors ${open || current ? "bg-[#eef5fc] text-[#004c9e]" : "text-[#112c4a] hover:bg-stone-50"}`}
+              className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-4 py-2.5 text-start text-sm font-semibold transition-colors ${open || current ? "bg-[#eef5fc] text-[#004c9e]" : "text-[#112c4a] hover:bg-stone-100"}`}
             >
               {group.heading}
               <span
@@ -195,7 +203,7 @@ export function AdminWorkspace({
               </span>
             </button>
             {open && (
-              <div className="my-2 ms-4 space-y-1 border-s-2 border-blue-100 ps-2">
+              <div className="my-1.5 ms-4 space-y-0.5 border-s-2 border-blue-100 ps-2">
                 {group.items.map((item) => {
                   const isCurrent = active === item.key;
                   return (
@@ -208,12 +216,21 @@ export function AdminWorkspace({
                         setMobileMenuOpen(false);
                         window.scrollTo({ top: 0, behavior: "instant" });
                       }}
-                      className={`block w-full cursor-pointer rounded-lg px-3 py-2.5 text-start text-[15px] font-medium transition-colors ${isCurrent ? "bg-[#004c9e] text-white" : "text-stone-700 hover:bg-[#fff0df]"}`}
+                      className={`block w-full cursor-pointer rounded-lg px-3 py-2 text-start text-sm font-medium transition-colors ${isCurrent ? "bg-[#004c9e] text-white" : "text-stone-700 hover:bg-[#fff0df] hover:text-[#112c4a]"}`}
                     >
                       {item.label}
                     </button>
                   );
                 })}
+                {group.scope === "bookings" && (
+                  <Link
+                    href="/admin/enquiries"
+                    className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-[#004c9e] transition-colors hover:bg-[#fff0df]"
+                  >
+                    <span>Tour Enquiries &amp; Schedule</span>
+                    <Icon icon="chevronRight" size="xsm" />
+                  </Link>
+                )}
               </div>
             )}
           </div>
@@ -223,7 +240,7 @@ export function AdminWorkspace({
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-stone-50 lg:flex-row">
+    <div className="flex min-h-screen flex-col bg-[#f6f8fb] lg:flex-row">
       {/* Desktop Sidebar */}
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 overflow-y-auto overscroll-contain border-e border-stone-200 bg-white lg:block">
         <div className="flex items-center gap-2.5 border-b border-stone-200 px-5 py-4">
@@ -247,7 +264,7 @@ export function AdminWorkspace({
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 bg-white/95 px-4 py-3 backdrop-blur-md sm:px-6">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <div className="lg:hidden">
               <Button
                 label="Menu"
@@ -258,13 +275,28 @@ export function AdminWorkspace({
                 onClick={() => setMobileMenuOpen(true)}
               />
             </div>
-            <Badge label={admin.role} variant="info" />
-            <Text size="sm" color="secondary" className="hidden sm:inline">
-              {admin.name} ({admin.email})
-            </Text>
+            <div className="flex items-center gap-1.5 text-sm">
+              <span className="font-semibold text-stone-400">Admin</span>
+              {activeGroup && (
+                <>
+                  <span className="text-stone-300">/</span>
+                  <span className="hidden text-stone-500 sm:inline">
+                    {activeGroup.heading}
+                  </span>
+                </>
+              )}
+              <span className="text-stone-300">/</span>
+              <span className="font-semibold text-[#112c4a]">
+                {activeItemLabel}
+              </span>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <Badge label={admin.role} variant="info" />
+            <Text size="xsm" color="secondary" className="hidden md:inline">
+              {admin.name}
+            </Text>
             <Button
               label={preview ? "Draft Preview: ON" : "Draft Preview: OFF"}
               size="sm"
@@ -272,7 +304,7 @@ export function AdminWorkspace({
               onClick={togglePreview}
             />
             <Button
-              label="View Public Site"
+              label="Public Site"
               size="sm"
               variant="ghost"
               href="/"
@@ -295,7 +327,18 @@ export function AdminWorkspace({
           {active === "site-images" && (
             <AdminExperiencesModule preview={preview} imagesOnly />
           )}
-          {active === "dashboard" && <AdminDashboardOverview />}
+          {active === "dashboard" && (
+            <AdminDashboardOverview
+              onNavigate={(target) => {
+                setActive(target);
+                const targetGroup = SIDEBAR_GROUPS.find((g) =>
+                  g.items.some((i) => i.key === target),
+                );
+                if (targetGroup) setExpanded(targetGroup.heading);
+                window.scrollTo({ top: 0, behavior: "instant" });
+              }}
+            />
+          )}
           {active === "cms-sections" && <AdminHomepageSectionsModule />}
           {active === "cms-banners" && <AdminBannersModule />}
           {active === "cms-placements" && (

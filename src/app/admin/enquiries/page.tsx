@@ -161,9 +161,30 @@ export default async function Admin({
     ? await prisma.notice.findMany()
     : [];
   return (
-    <main className="mx-auto max-w-4xl space-y-5 p-6 [&_button]:rounded-lg [&_button]:bg-blue-800 [&_button]:p-2 [&_button]:text-white [&_input]:border [&_input]:p-2 [&_textarea]:w-full [&_textarea]:border [&_summary]:cursor-pointer [&_summary]:font-bold">
-      <Link href="/admin">← Admin</Link>
-      <h1 className="text-3xl font-bold">Tour enquiries</h1>
+    <div className="min-h-screen bg-[#f6f8fb] text-stone-900">
+      <header className="sticky top-0 z-30 border-b border-stone-200 bg-white/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-3.5">
+          <div className="flex items-center gap-3">
+            <Link
+              href="/admin"
+              className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3.5 py-1.5 text-sm font-semibold text-[#112c4a] transition-colors hover:bg-stone-50"
+            >
+              ← Back to Admin
+            </Link>
+            <h1 className="text-lg font-bold text-[#112c4a]">
+              Tour Enquiries &amp; Schedule Settings
+            </h1>
+          </div>
+          <Link
+            href="/"
+            target="_blank"
+            className="text-sm font-medium text-[#004c9e] hover:underline"
+          >
+            Public Site ↗
+          </Link>
+        </div>
+      </header>
+      <main className="mx-auto max-w-5xl space-y-5 p-6 [&_button]:rounded-full [&_button]:bg-[#004c9e] [&_button]:px-4 [&_button]:py-2 [&_button]:text-sm [&_button]:font-semibold [&_button]:text-white [&_input]:rounded-xl [&_input]:border [&_input]:border-stone-300 [&_input]:bg-white [&_input]:px-3 [&_input]:py-2 [&_textarea]:w-full [&_textarea]:rounded-xl [&_textarea]:border [&_textarea]:border-stone-300 [&_textarea]:bg-white [&_textarea]:p-3 [&_summary]:cursor-pointer [&_summary]:font-semibold">
       {rows.map((r) => {
         const d = r.details as Record<string, string>;
         return (
@@ -365,6 +386,7 @@ export default async function Admin({
           })}
         </>
       )}
-    </main>
+      </main>
+    </div>
   );
 }
