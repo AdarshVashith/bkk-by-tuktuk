@@ -67,12 +67,11 @@ export function AnimatedServiceCards({ items }: AnimatedServiceCardsProps) {
               : "translate-y-10 scale-[0.96] opacity-0"
           }`}
         >
-          {/* Top Scalloped Arch Image Frame: tucked deeply inside envelope so zero gap shows */}
-          <div className="relative z-0 mx-auto -mb-16 aspect-square w-[92%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:-translate-y-4">
+          {/* Top Rounded Rectangle Photo Card: tucked inside envelope and slides up on hover */}
+          <div className="relative z-0 mx-auto -mb-16 aspect-[4/3] w-[92%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:-translate-y-4">
             <div
-              className="relative h-full w-full overflow-hidden shadow-md transition-shadow duration-500 group-hover:shadow-xl"
+              className="relative h-full w-full overflow-hidden rounded-t-2xl border border-b-0 border-stone-200/80 shadow-md transition-shadow duration-500 group-hover:shadow-xl"
               style={{
-                clipPath: "url(#bkk-scalloped-arch)",
                 backgroundColor: item.color,
               }}
             >

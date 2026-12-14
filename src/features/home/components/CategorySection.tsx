@@ -36,15 +36,6 @@ export async function CategorySection({
     <section className="relative z-20 bg-[#fff0df] pb-16 pt-6 text-stone-900 md:pb-24 md:pt-8">
       <TornEdge className="text-[#fff0df]" />
 
-      {/* Shared SVG Scalloped Arch ClipPath (normalized 0..1 coordinates) */}
-      <svg width="0" height="0" className="absolute" aria-hidden="true">
-        <defs>
-          <clipPath id="bkk-scalloped-arch" clipPathUnits="objectBoundingBox">
-            <path d="M0.5,0.02 C0.55,0.08 0.62,0.11 0.67,0.10 C0.70,0.17 0.77,0.22 0.83,0.22 C0.84,0.30 0.89,0.36 0.94,0.39 C0.92,0.47 0.94,0.55 0.98,0.61 L0.98,1 L0.02,1 L0.02,0.61 C0.06,0.55 0.08,0.47 0.06,0.39 C0.11,0.36 0.16,0.30 0.17,0.22 C0.23,0.22 0.30,0.17 0.33,0.10 C0.38,0.11 0.45,0.08 0.5,0.02 Z" />
-          </clipPath>
-        </defs>
-      </svg>
-
       <Container>
         <div className="flex flex-col gap-14 pt-4">
           {/* Editorial Heading + Tilted Stamp Badge */}
