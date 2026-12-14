@@ -12,7 +12,7 @@ export const imageDefaults = {
 };
 export type SiteImages = Record<keyof typeof imageDefaults, string>;
 export const localImage =
-  /^\/(?:images|uploads|logos)\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp|avif|svg)$/i;
+  /^\/(?:images|uploads|logos|api\/media)\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp|avif|svg)$/i;
 
 export function galleryPhotos(t: Tour) {
   if (t.gallery) return [t.image, ...t.gallery];

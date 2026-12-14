@@ -32,11 +32,18 @@ async function main() {
     },
   ];
 
+  const resetPassword = process.env.ADMIN_RESET_PASSWORD === "1";
+
   for (const u of users) {
     await prisma.adminUser.upsert({
       where: { email: u.email },
       create: { ...u, passwordHash, active: true },
-      update: { name: u.name, role: u.role, active: true },
+      update: {
+        name: u.name,
+        role: u.role,
+        active: true,
+        ...(resetPassword ? { passwordHash } : {}),
+      },
     });
   }
 

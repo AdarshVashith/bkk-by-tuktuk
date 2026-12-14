@@ -53,9 +53,29 @@ export async function adminApi<T>(
       ...(options?.headers ?? {}),
     },
   });
-  const json = await res.json();
-  if (!res.ok || !json.success) {
-    throw new Error(json.error?.message ?? "Request failed");
+  const text = await res.text();
+  let json: {
+    success?: boolean;
+    data?: T;
+    error?: { message?: string };
+  } | null = null;
+  if (text) {
+    try {
+      json = JSON.parse(text);
+    } catch {
+      json = null;
+    }
+  }
+  if (res.status === 413) {
+    throw new Error(
+      "File is too large for the server (max 4 MB per upload). Please compress or resize the image and try again.",
+    );
+  }
+  if (!res.ok || !json?.success) {
+    throw new Error(
+      json?.error?.message ??
+        (text ? text.slice(0, 160) : `Request failed (HTTP ${res.status})`),
+    );
   }
   return json.data as T;
 }

@@ -159,7 +159,9 @@ export function SiteEditor({
         setAssets([
           ...builtins,
           ...list.filter(
-            (a) => localImage.test(a.url) && a.url.startsWith("/uploads/"),
+            (a) =>
+              localImage.test(a.url) &&
+              (a.url.startsWith("/uploads/") || a.url.startsWith("/api/media/")),
           ),
         ]);
       })
@@ -298,7 +300,7 @@ export function SiteEditor({
                 {busy ? "Uploading image…" : "Upload new image"}
               </p>
               <p className="truncate text-xs text-slate-500">
-                JPG, PNG, WebP or AVIF · max 5 MB
+                JPG, PNG, WebP or AVIF · max 4 MB
               </p>
             </div>
           </div>
@@ -314,6 +316,12 @@ export function SiteEditor({
               const file = e.target.files?.[0];
               e.target.value = "";
               if (!file) return;
+              if (file.size > 4 * 1024 * 1024) {
+                setError(
+                  `File "${file.name}" is ${(file.size / (1024 * 1024)).toFixed(1)} MB. Max upload size is 4 MB.`,
+                );
+                return;
+              }
               setBusy(true);
               setError("");
               setNotice("");

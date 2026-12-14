@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { getStore } from "@netlify/blobs";
 import { NextRequest, NextResponse } from "next/server";
 import { recordAuditLog, requireAdminApi } from "@/lib/admin-auth";
 import { badRequest, zodErrorResponse } from "@/lib/admin-api-helpers";
@@ -14,7 +15,7 @@ const ALLOWED_MIME: Record<string, string> = {
   "image/avif": ".avif",
   "image/svg+xml": ".svg",
 };
-const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5MB
+const MAX_UPLOAD_BYTES = 4 * 1024 * 1024; // 4MB (stays under Netlify Functions 6MB payload limit)
 
 export async function GET(req: NextRequest) {
   const { error } = await requireAdminApi("media");
@@ -61,8 +62,12 @@ export async function POST(req: NextRequest) {
       .toLowerCase() || "general";
     const altText = form.get("altText") ? String(form.get("altText")) : null;
 
+    const useNetlifyBlobs = Boolean(process.env.NETLIFY);
+    const blobStore = useNetlifyBlobs ? getStore("media-uploads") : null;
     const uploadDir = path.join(process.cwd(), "public", "uploads", folder);
-    await mkdir(uploadDir, { recursive: true });
+    if (!useNetlifyBlobs) {
+      await mkdir(uploadDir, { recursive: true });
+    }
 
     const createdAssets = [];
     for (const file of files) {
@@ -73,14 +78,25 @@ export async function POST(req: NextRequest) {
         );
       }
       if (file.size > MAX_UPLOAD_BYTES) {
-        return badRequest(`File "${file.name}" exceeds the 5MB upload limit.`);
+        return badRequest(`File "${file.name}" exceeds the 4MB upload limit.`);
       }
 
-      const buffer = Buffer.from(await file.arrayBuffer());
+      const arrayBuffer = await file.arrayBuffer();
       const safeName = `${Date.now()}-${crypto.randomBytes(4).toString("hex")}${ext}`;
-      await writeFile(path.join(uploadDir, safeName), buffer);
-
-      const url = `/uploads/${folder}/${safeName}`;
+      let url: string;
+      if (blobStore) {
+        const blobKey = `${folder}/${safeName}`;
+        await blobStore.set(blobKey, arrayBuffer, {
+          metadata: { contentType: file.type },
+        });
+        url = `/api/media/${blobKey}`;
+      } else {
+        await writeFile(
+          path.join(uploadDir, safeName),
+          Buffer.from(arrayBuffer),
+        );
+        url = `/uploads/${folder}/${safeName}`;
+      }
       const asset = await prisma.mediaAsset.create({
         data: {
           title: file.name.replace(/\.[^/.]+$/, ""),
