@@ -50,78 +50,96 @@ export async function POST(req: NextRequest) {
   const contentType = req.headers.get("content-type") ?? "";
 
   if (contentType.includes("multipart/form-data")) {
-    const form = await req.formData();
-    const files = form.getAll("files").filter((f): f is File => f instanceof File);
-    const single = form.get("file");
-    if (single instanceof File && !files.length) files.push(single);
+    try {
+      const form = await req.formData();
+      const files = form.getAll("files").filter((f): f is File => f instanceof File);
+      const single = form.get("file");
+      if (single instanceof File && !files.length) files.push(single);
 
-    if (!files.length) return badRequest("Attach at least one image file.");
+      if (!files.length) return badRequest("Attach at least one image file.");
 
-    const folder = String(form.get("folder") ?? "general")
-      .replace(/[^a-z0-9-_]/gi, "")
-      .toLowerCase() || "general";
-    const altText = form.get("altText") ? String(form.get("altText")) : null;
+      const folder = String(form.get("folder") ?? "general")
+        .replace(/[^a-z0-9-_]/gi, "")
+        .toLowerCase() || "general";
+      const altText = form.get("altText") ? String(form.get("altText")) : null;
 
-    const useNetlifyBlobs = Boolean(process.env.NETLIFY);
-    const blobStore = useNetlifyBlobs ? getStore("media-uploads") : null;
-    const uploadDir = path.join(process.cwd(), "public", "uploads", folder);
-    if (!useNetlifyBlobs) {
-      await mkdir(uploadDir, { recursive: true });
-    }
-
-    const createdAssets = [];
-    for (const file of files) {
-      const ext = ALLOWED_MIME[file.type];
-      if (!ext) {
-        return badRequest(
-          `Unsupported file type "${file.type}". Allowed: JPG, PNG, WebP, AVIF, SVG.`,
-        );
-      }
-      if (file.size > MAX_UPLOAD_BYTES) {
-        return badRequest(`File "${file.name}" exceeds the 4MB upload limit.`);
+      const useNetlifyBlobs = Boolean(
+        process.env.NETLIFY_BLOBS_CONTEXT ||
+          process.env.NETLIFY ||
+          process.env.AWS_LAMBDA_FUNCTION_NAME,
+      );
+      const blobStore = useNetlifyBlobs ? getStore("media-uploads") : null;
+      const uploadDir = path.join(process.cwd(), "public", "uploads", folder);
+      if (!useNetlifyBlobs) {
+        await mkdir(uploadDir, { recursive: true });
       }
 
-      const arrayBuffer = await file.arrayBuffer();
-      const safeName = `${Date.now()}-${crypto.randomBytes(4).toString("hex")}${ext}`;
-      let url: string;
-      if (blobStore) {
-        const blobKey = `${folder}/${safeName}`;
-        await blobStore.set(blobKey, arrayBuffer, {
-          metadata: { contentType: file.type },
+      const createdAssets = [];
+      for (const file of files) {
+        const ext = ALLOWED_MIME[file.type];
+        if (!ext) {
+          return badRequest(
+            `Unsupported file type "${file.type}". Allowed: JPG, PNG, WebP, AVIF, SVG.`,
+          );
+        }
+        if (file.size > MAX_UPLOAD_BYTES) {
+          return badRequest(`File "${file.name}" exceeds the 4MB upload limit.`);
+        }
+
+        const arrayBuffer = await file.arrayBuffer();
+        const safeName = `${Date.now()}-${crypto.randomBytes(4).toString("hex")}${ext}`;
+        let url: string;
+        if (blobStore) {
+          const blobKey = `${folder}/${safeName}`;
+          await blobStore.set(blobKey, arrayBuffer, {
+            metadata: { contentType: file.type },
+          });
+          url = `/api/media/${blobKey}`;
+        } else {
+          await writeFile(
+            path.join(uploadDir, safeName),
+            Buffer.from(arrayBuffer),
+          );
+          url = `/uploads/${folder}/${safeName}`;
+        }
+        const asset = await prisma.mediaAsset.create({
+          data: {
+            title: file.name.replace(/\.[^/.]+$/, ""),
+            url,
+            mimeType: file.type,
+            sizeBytes: file.size,
+            folder,
+            altText,
+          },
         });
-        url = `/api/media/${blobKey}`;
-      } else {
-        await writeFile(
-          path.join(uploadDir, safeName),
-          Buffer.from(arrayBuffer),
-        );
-        url = `/uploads/${folder}/${safeName}`;
+        createdAssets.push(asset);
       }
-      const asset = await prisma.mediaAsset.create({
-        data: {
-          title: file.name.replace(/\.[^/.]+$/, ""),
-          url,
-          mimeType: file.type,
-          sizeBytes: file.size,
-          folder,
-          altText,
-        },
+
+      await recordAuditLog({
+        adminUserId: admin.id,
+        action: "UPLOAD",
+        entityType: "MediaAsset",
+        entityId: createdAssets[0].id,
+        summary: `Uploaded ${createdAssets.length} media file(s) to "${folder}"`,
       });
-      createdAssets.push(asset);
+
+      return NextResponse.json(
+        { success: true, data: createdAssets },
+        { status: 201 },
+      );
+    } catch (err) {
+      console.error("Media upload error:", err);
+      return NextResponse.json(
+        {
+          success: false,
+          error: {
+            message:
+              err instanceof Error ? err.message : "Failed to upload media.",
+          },
+        },
+        { status: 500 },
+      );
     }
-
-    await recordAuditLog({
-      adminUserId: admin.id,
-      action: "UPLOAD",
-      entityType: "MediaAsset",
-      entityId: createdAssets[0].id,
-      summary: `Uploaded ${createdAssets.length} media file(s) to "${folder}"`,
-    });
-
-    return NextResponse.json(
-      { success: true, data: createdAssets },
-      { status: 201 },
-    );
   }
 
   const body = await req.json().catch(() => null);
