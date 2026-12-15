@@ -80,7 +80,7 @@ export function Enquire({
           infants: i,
         }),
       });
-      const data = await response.json();
+      const data = (await response.json()) as { error?: string; id?: string };
       if (!response.ok) throw Error(data.error);
       router.push("/enquiry/" + data.id);
     } catch (e) {

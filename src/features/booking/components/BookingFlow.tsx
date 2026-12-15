@@ -187,7 +187,10 @@ export function BookingFlow({
       signal: controller.signal,
     })
       .then(async (r) => {
-        const body = await r.json();
+        const body = (await r.json()) as {
+          data: Slot[];
+          error: { message: string };
+        };
         if (!r.ok) throw new Error(body.error.message);
         return body.data as Slot[];
       })
@@ -280,7 +283,10 @@ export function BookingFlow({
             guests,
           }),
         });
-        const result = await response.json();
+        const result = (await response.json()) as {
+          data: { id: string };
+          error: { code?: string; message: string };
+        };
         if (!response.ok) {
           if (result.error.code === "UNAVAILABLE") {
             setStep(1);

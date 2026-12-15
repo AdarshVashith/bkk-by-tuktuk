@@ -1,11 +1,11 @@
 import crypto from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { getStore } from "@netlify/blobs";
 import { NextRequest, NextResponse } from "next/server";
 import { recordAuditLog, requireAdminApi } from "@/lib/admin-auth";
 import { badRequest, zodErrorResponse } from "@/lib/admin-api-helpers";
 import { mediaCreateSchema } from "@/lib/admin-schemas";
+import { getMediaBucket } from "@/lib/media-store";
 import { prisma } from "@/lib/prisma";
 
 const ALLOWED_MIME: Record<string, string> = {
@@ -63,14 +63,10 @@ export async function POST(req: NextRequest) {
         .toLowerCase() || "general";
       const altText = form.get("altText") ? String(form.get("altText")) : null;
 
-      const useNetlifyBlobs = Boolean(
-        process.env.NETLIFY_BLOBS_CONTEXT ||
-          process.env.NETLIFY ||
-          process.env.AWS_LAMBDA_FUNCTION_NAME,
-      );
-      const blobStore = useNetlifyBlobs ? getStore("media-uploads") : null;
+      // Cloudflare R2 in production (and wrangler dev); local filesystem for plain `next dev`.
+      const bucket = await getMediaBucket();
       const uploadDir = path.join(process.cwd(), "public", "uploads", folder);
-      if (!useNetlifyBlobs) {
+      if (!bucket) {
         await mkdir(uploadDir, { recursive: true });
       }
 
@@ -89,10 +85,10 @@ export async function POST(req: NextRequest) {
         const arrayBuffer = await file.arrayBuffer();
         const safeName = `${Date.now()}-${crypto.randomBytes(4).toString("hex")}${ext}`;
         let url: string;
-        if (blobStore) {
+        if (bucket) {
           const blobKey = `${folder}/${safeName}`;
-          await blobStore.set(blobKey, arrayBuffer, {
-            metadata: { contentType: file.type },
+          await bucket.put(blobKey, arrayBuffer, {
+            httpMetadata: { contentType: file.type },
           });
           url = `/api/media/${blobKey}`;
         } else {

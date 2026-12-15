@@ -1,10 +1,12 @@
 import Image from "next/image";
 export function BrandLogo({
   large = false,
+  inverted = false,
   src,
 }: {
   src: string;
   large?: boolean;
+  inverted?: boolean;
 }) {
   return (
     <span
@@ -25,7 +27,11 @@ export function BrandLogo({
         <span className="font-bold text-[#ff8600]">
           BKK <span className="font-normal">by</span>
         </span>{" "}
-        <span className="font-bold text-[#004c9e]">
+        <span
+          className={`font-bold transition-colors duration-300 ${
+            inverted ? "text-white" : "text-[#004c9e]"
+          }`}
+        >
           TukTuk
         </span>
       </span>

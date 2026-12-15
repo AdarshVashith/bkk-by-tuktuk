@@ -1,5 +1,5 @@
-import { getStore } from "@netlify/blobs";
 import { NextRequest, NextResponse } from "next/server";
+import { getMediaBucket } from "@/lib/media-store";
 
 const MIME_BY_EXT: Record<string, string> = {
   ".jpg": "image/jpeg",
@@ -23,21 +23,23 @@ export async function GET(
   }
 
   const blobKey = key.join("/");
-  const store = getStore("media-uploads");
-  const entry = await store.getWithMetadata(blobKey, { type: "arrayBuffer" });
-  if (!entry) {
+  const bucket = await getMediaBucket();
+  if (!bucket) {
+    return new NextResponse("Not found", { status: 404 });
+  }
+
+  const object = await bucket.get(blobKey);
+  if (!object) {
     return new NextResponse("Not found", { status: 404 });
   }
 
   const ext = blobKey.slice(blobKey.lastIndexOf(".")).toLowerCase();
   const contentType =
-    (typeof entry.metadata?.contentType === "string"
-      ? entry.metadata.contentType
-      : undefined) ??
+    object.httpMetadata?.contentType ??
     MIME_BY_EXT[ext] ??
     "application/octet-stream";
 
-  return new NextResponse(entry.data, {
+  return new NextResponse(object.body, {
     headers: {
       "Content-Type": contentType,
       "Cache-Control": "public, max-age=31536000, immutable",

@@ -1,25 +1,25 @@
-import Image from "next/image";
 import { BrandLogo } from "@/components/shared/BrandLogo";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/shared/Container";
+import { experienceCategories } from "@/config/categories";
 import { primaryNavItems } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 
 export async function Footer({
   logo,
-  skyline,
 }: {
   logo: string;
-  skyline: string;
+  skyline?: string;
 }) {
   const tFooter = await getTranslations("footer");
   const tNav = await getTranslations("nav");
+  const tCats = await getTranslations("categories");
   const year = 2026;
 
   return (
-    <footer className="relative bg-[#eef5fc] text-stone-800">
-      {/* Top Bangkok Skyline & TukTuk Silhouette Cutout rising over FAQ */}
+    <footer className="relative z-30 bg-[#112c4a] text-white">
+      {/* Top Bangkok Skyline & TukTuk Silhouette Cutout rising cleanly over About section */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 -top-20 h-20 w-full overflow-hidden md:-top-28 md:h-28"
@@ -27,7 +27,7 @@ export async function Footer({
         <svg
           viewBox="0 0 1440 140"
           preserveAspectRatio="none"
-          className="block h-full w-full fill-[#eef5fc]"
+          className="block h-full w-full fill-[#112c4a]"
         >
           {/* Base rolling riverfront horizon */}
           <path d="M0,140 L0,104 C160,92 310,98 470,102 C640,106 820,90 1010,96 C1190,102 1320,92 1440,98 L1440,140 Z" />
@@ -37,7 +37,7 @@ export async function Footer({
           <path d="M126,102 L126,74 L144,58 L158,42 L162,22 L166,42 L180,58 L198,74 L198,102 Z" />
           <path
             d="M144,58 L138,50 M180,58 L186,50"
-            stroke="#eef5fc"
+            stroke="#112c4a"
             strokeWidth="3"
             strokeLinecap="round"
           />
@@ -64,9 +64,9 @@ export async function Footer({
           <path d="M812,34 L862,34 L860,42 L814,42 Z" />
 
           {/* Asiatique Riverside Ferris Wheel */}
-          <g transform="translate(935 56)" stroke="#eef5fc" fill="none">
+          <g transform="translate(935 56)" stroke="#112c4a" fill="none">
             <circle cx="0" cy="0" r="24" strokeWidth="3.5" />
-            <circle cx="0" cy="0" r="6" fill="#eef5fc" />
+            <circle cx="0" cy="0" r="6" fill="#112c4a" />
             <path
               d="M-16,18 L0,0 L16,18 M-24,0 L24,0 M0,-24 L0,24 M-17,-17 L17,17 M17,-17 L-17,17"
               strokeWidth="1.8"
@@ -83,13 +83,13 @@ export async function Footer({
           <path d="M1196,100 L1200,26 L1205,26 L1209,100 Z" />
           <path
             d="M1140,96 L1202,30 L1264,96"
-            stroke="#eef5fc"
+            stroke="#112c4a"
             strokeWidth="2"
             fill="none"
           />
           <path
             d="M1158,96 L1202,42 L1246,96"
-            stroke="#eef5fc"
+            stroke="#112c4a"
             strokeWidth="1.5"
             fill="none"
           />
@@ -101,28 +101,46 @@ export async function Footer({
         </svg>
       </div>
 
-      {/* Editorial Content Row with comfortable breathing room */}
-      <Container className="relative z-10 pb-4 pt-14 md:pb-6 md:pt-16">
+      {/* Main Footer Content with generous top/bottom margin so everything stays clearly visible */}
+      <Container className="relative z-10 pb-10 pt-14 md:pb-12 md:pt-16">
         <div className="grid gap-10 md:grid-cols-12">
-          {/* Left Column: Minimalist Framed Brand Box + 2-Line Copyright */}
-          <div className="flex flex-col justify-between gap-10 md:col-span-6">
+          {/* Brand Column */}
+          <div className="flex flex-col gap-4 md:col-span-4">
             <Link
               href="/"
               aria-label={siteConfig.name}
-              className="w-fit rounded-xl py-2.5 transition-opacity hover:opacity-80"
+              className="w-fit rounded-xl py-1 transition-opacity hover:opacity-85"
             >
-              <BrandLogo large src={logo} />
+              <BrandLogo large inverted src={logo} />
             </Link>
-
-            <div className="flex flex-col gap-0.5 text-sm leading-relaxed text-stone-600">
-              <p>{tFooter("copyright", { year })}</p>
-              <p>{tFooter("languagesSupported")}</p>
-            </div>
+            <p className="max-w-xs text-sm leading-relaxed !text-slate-300">
+              Private Bangkok culture &amp; culinary TukTuk experiences crafted
+              by local storytellers.
+            </p>
           </div>
 
-          {/* Right Column 1: Explore */}
+          {/* Experiences Column */}
           <div className="flex flex-col gap-3 md:col-span-3">
-            <p className="text-base font-semibold text-[#004c9e]">
+            <p className="text-sm font-semibold tracking-wide !text-white">
+              Experiences
+            </p>
+            <ul className="flex flex-col gap-2">
+              {experienceCategories.map((cat) => (
+                <li key={cat.id}>
+                  <Link
+                    href={`/experiences?category=${cat.id}`}
+                    className="text-sm text-slate-300 transition-colors hover:text-[#ff8600]"
+                  >
+                    {tCats(`items.${cat.id}.name`)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Explore Column */}
+          <div className="flex flex-col gap-3 md:col-span-2">
+            <p className="text-sm font-semibold tracking-wide !text-white">
               {tFooter("exploreTitle")}
             </p>
             <ul className="flex flex-col gap-2">
@@ -130,34 +148,30 @@ export async function Footer({
                 <li key={item.key}>
                   <Link
                     href={item.href}
-                    className="text-sm font-normal text-stone-700 transition-colors hover:text-[#004c9e]"
+                    className={`text-sm transition-colors hover:text-[#ff8600] ${
+                      item.key === "shellShuanShim"
+                        ? "font-semibold text-[#ff8600] hover:underline"
+                        : "text-slate-300"
+                    }`}
                   >
                     {tNav(item.key)}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/shell-shuan-shim"
-                  className="text-sm font-semibold text-[#004c9e] hover:underline"
-                >
-                  Shell Shuan Shim food guide
-                </Link>
-              </li>
             </ul>
           </div>
 
-          {/* Right Column 2: Contact */}
+          {/* Contact & Hours Column */}
           <div className="flex flex-col gap-3 md:col-span-3">
-            <p className="text-base font-semibold text-[#004c9e]">
+            <p className="text-sm font-semibold tracking-wide !text-white">
               {tFooter("contactTitle")}
             </p>
-            <div className="flex flex-col gap-2 text-sm font-normal text-stone-700">
-              <p>{siteConfig.location}</p>
-              <p>{siteConfig.operatingHours}</p>
+            <div className="flex flex-col gap-2 text-sm text-slate-300">
+              <p className="!text-slate-300">{siteConfig.location}</p>
+              <p className="!text-slate-300">{siteConfig.operatingHours}</p>
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="w-fit transition-colors hover:text-[#004c9e]"
+                className="w-fit text-slate-300 transition-colors hover:text-white"
               >
                 {siteConfig.email}
               </a>
@@ -165,39 +179,28 @@ export async function Footer({
                 href={siteConfig.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-fit transition-colors hover:text-[#004c9e]"
+                className="w-fit font-semibold text-[#ff8600] transition-opacity hover:opacity-90"
               >
-                WhatsApp: {siteConfig.phone}
+                Chat on WhatsApp →
               </a>
             </div>
           </div>
         </div>
-      </Container>
 
-      {/* Centered Monochrome Bangkok Sketch: full 72% width, no cropping, soft top & edge fade */}
-      <div className="relative w-full overflow-hidden">
-        <div
-          className="relative mx-auto w-[96%] overflow-hidden md:w-[72%]"
-          style={{
-            maskImage:
-              "linear-gradient(to bottom, transparent 18%, black 46%, black 100%), linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)",
-            maskComposite: "intersect",
-            WebkitMaskImage:
-              "linear-gradient(to bottom, transparent 18%, black 46%, black 100%), linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)",
-            WebkitMaskComposite: "source-in",
-          }}
-        >
-          <Image
-            src={skyline}
-            alt=""
-            width={1344}
-            height={756}
-            unoptimized
-            quality={95}
-            className="-mt-[18%] block h-auto w-full mix-blend-multiply"
-          />
+        {/* Bottom Copyright & Back to Top Bar */}
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-slate-400">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <p className="!text-slate-400">{tFooter("copyright", { year })}</p>
+            <p className="!text-slate-400">{tFooter("languagesSupported")}</p>
+          </div>
+          <a
+            href="#top"
+            className="rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20"
+          >
+            Back to top ↑
+          </a>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 }

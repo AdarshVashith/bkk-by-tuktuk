@@ -179,6 +179,6 @@ test("verified callback is idempotent after webhook confirmation", async () => {
   assert.equal(await prisma.payment.count({ where: { bookingId } }), 1);
 });
 test("missing credentials fail closed", async () => {
-  delete process.env.RAZORPAY_KEY_ID;
+  delete (process.env as Record<string, string | undefined>).RAZORPAY_KEY_ID;
   await assert.rejects(createRazorpayOrder(bookingId, token), /not available/);
 });

@@ -100,7 +100,7 @@ export async function GET() {
 export async function POST(req: Request) {
   const { admin, error } = await requireAdminApi("experiences");
   if (error || !admin) return error!;
-  const body = await req.json().catch(() => null);
+  const body = (await req.json().catch(() => null)) as { revision?: unknown };
   const parsed = change.safeParse(body);
   if (!parsed.success) {
     const issue = parsed.error.issues[0];

@@ -1,0 +1,59 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "bkk-by-tuktuk",
+	"compatibility_date": "2026-11-10",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"workers_dev": true,
+	// Custom domain is attached via the Cloudflare dashboard (Workers > bkk-by-tuktuk >
+	// Domains > Add Custom Domain), because the apex already has conflicting DNS records
+	// that must be removed first and this deploy token has no DNS permission.
+	// "routes": [
+	// 	{ "pattern": "bkkbytuktuk.com", "custom_domain": true },
+	// 	{ "pattern": "www.bkkbytuktuk.com", "custom_domain": true }
+	// ],
+	"vars": {
+		"SITE_URL": "https://bkkbytuktuk.com",
+		"NEXT_PUBLIC_SITE_URL": "https://bkkbytuktuk.com"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"services": [
+		{
+			// Self-reference service binding, the service name must match the worker name.
+			// See https://opennext.js.org/cloudflare/caching
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "bkk-by-tuktuk"
+		}
+	],
+	"r2_buckets": [
+		{
+			// OpenNext incremental cache (ISR / fetch cache).
+			// Create before deploying:  npx wrangler r2 bucket create bkk-by-tuktuk-cache
+			"binding": "NEXT_INC_CACHE_R2_BUCKET",
+			"bucket_name": "bkk-by-tuktuk-cache"
+		},
+		{
+			// Admin media uploads (replaces Netlify Blobs).
+			// Create before deploying:  npx wrangler r2 bucket create bkk-by-tuktuk-media
+			"binding": "MEDIA_BUCKET",
+			"bucket_name": "bkk-by-tuktuk-media"
+		}
+	],
+	"images": {
+		// Image optimization via Cloudflare Images.
+		// See https://opennext.js.org/cloudflare/howtos/image
+		"binding": "IMAGES"
+	}
+	// Secrets (set with `npx wrangler secret put <NAME>`), not stored here:
+	//   DATABASE_URL, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET,
+	//   RAZORPAY_WEBHOOK_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD
+	//
+	// For Postgres connection pooling you can later add a Hyperdrive binding:
+	// "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<your-hyperdrive-id>" }]
+}

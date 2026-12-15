@@ -22,7 +22,7 @@ export default function AdminLoginPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
-      const data = await res.json();
+      const data = (await res.json()) as { error?: { message?: string } };
       if (!res.ok) throw new Error(data.error?.message ?? "Login failed");
       router.push("/admin");
       router.refresh();

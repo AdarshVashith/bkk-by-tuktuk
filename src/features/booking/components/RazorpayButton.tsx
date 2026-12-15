@@ -70,13 +70,16 @@ function loadCheckout() {
   return loading;
 }
 
-async function post(path: string, body: unknown) {
+async function post<T = unknown>(path: string, body: unknown): Promise<T> {
   const response = await fetch(path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
-  const result = await response.json();
+  const result = (await response.json()) as {
+    error?: { message?: string };
+    data: T;
+  };
   if (!response.ok) {
     throw new Error(
       result.error?.message ??
